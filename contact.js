@@ -38,12 +38,17 @@ const CT_DICT = {
   backToHero: { fr: "Retour sur {n}", en: "Back to {n}" },
   backToBuilds: { fr: "Retour aux builds", en: "Back to the builds" },
   backToMaps: { fr: "Retour aux cartes", en: "Back to the maps" },
+  // Même texte que footerRights dans app.js.
+  rights: { fr: "© 2026 Eowea, tous droits réservés sur le code et les textes du site. Heroes of the Storm, ses modèles 3D, ses images et ses icônes appartiennent à Blizzard Entertainment. Site de fan non officiel, sans lien avec Blizzard.", en: "© 2026 Eowea, all rights reserved on the site's code and texts. Heroes of the Storm, its 3D models, images and icons belong to Blizzard Entertainment. Unofficial fan site, not affiliated with Blizzard." },
 };
 
 /* ── Utilities (copie autonome des helpers d'app.js, page indépendante) ── */
 const getInitialLangCt = () => {
   const saved = localStorage.getItem('eowea_lang');
   if (saved) return saved;
+  // Le lien du site transmet la langue affichée (?lang=), qui peut venir de l'adresse et non d'un choix.
+  const transmise = /[?&]lang=(fr|en)\b/.exec(location.search);
+  if (transmise) return transmise[1];
   const browserLang = navigator.language || navigator.userLanguage;
   return (browserLang && browserLang.toLowerCase().startsWith('fr')) ? 'fr' : 'en';
 };
@@ -154,7 +159,7 @@ function renderRetour() {
   const r = ctRetour();
   if (!r) {
     // Venu de l'accueil, ou héros inconnu : on ne promet pas un retour qu'on ne sait pas tenir.
-    ctEls.retourZone.innerHTML = `<a class="retour-lien" href="index.html">${CT_FLECHE}`
+    ctEls.retourZone.innerHTML = `<a class="retour-lien" href="${ctState.lang === 'en' ? 'en/' : 'index.html'}">${CT_FLECHE}`
       + `<span>${ctEsc(ctT('backToBuilds'))}</span></a>`;
     return;
   }
@@ -162,7 +167,7 @@ function renderRetour() {
   const portrait = r.hero.portrait
     ? `<img class="retour-portrait" src="${ctEsc(r.hero.portrait)}" alt="" loading="lazy" onerror="this.remove();" />`
     : '';
-  ctEls.retourZone.innerHTML = `<a class="retour-lien" href="index.html#${ctEsc(r.fragment)}">`
+  ctEls.retourZone.innerHTML = `<a class="retour-lien" href="${ctState.lang === 'en' ? 'en/' : ''}${ctEsc(r.fragment.replace(/^([^/]+)\/?/, '$1/#').replace(/#$/, ''))}">`
     + CT_FLECHE + portrait
     + `<span>${ctEsc(ctT('backToHero', { n: nom }))}</span></a>`;
 }
@@ -215,6 +220,7 @@ function renderCtAll() {
   renderCtHeader();
   renderRetour();
   renderContact();
+  $ct('droits').textContent = ctLoc(CT_DICT.rights);
   document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.lang === ctState.lang));
 }
 

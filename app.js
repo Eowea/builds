@@ -11,16 +11,20 @@
        ========================================================================= */
     const DICT = {
       searchPlaceholder: { fr: "Rechercher un héros...", en: "Search for a hero..." },
-      resultsCount: { fr: "{n} résultats", en: "{n} results" },
-      resultsCountSingular: { fr: "{n} résultat", en: "{n} result" },
+      resultsCount: { fr: "{n} héros", en: "{n} heroes" },
+      resultsCountSingular: { fr: "{n} héros", en: "{n} hero" },
       emptyHeroList: { fr: "Aucun héros trouvé.", en: "No heroes found." },
-      role_all: { fr: "Tous", en: "All" },
+      role_all: { fr: "Tous les héros", en: "All heroes" },
+      court_all: { fr: "Tous", en: "All" },
       role_Tank: { fr: "Tank", en: "Tank" },
       role_Bruiser: { fr: "Bruiser", en: "Bruiser" },
       role_Healer: { fr: "Soigneur", en: "Healer" },
       role_Support: { fr: "Soutien", en: "Support" },
       role_AssassinMelee: { fr: "Assassin Mêlée", en: "Melee Assassin" },
       role_AssassinDistance: { fr: "Assassin Distance", en: "Ranged Assassin" },
+      // Formes courtes, pour la colonne des héros.
+      court_AssassinMelee: { fr: "Mêlée", en: "Melee" },
+      court_AssassinDistance: { fr: "Distance", en: "Ranged" },
       heroesTitle: { fr: "Héros", en: "Heroes" },
       heroesNote: { fr: "Choisis un héros dans la liste, ou utilise la recherche et les filtres ci-dessus.", en: "Choose a hero from the list, or use the search and filters above." },
       level: { fr: "Niv.", en: "Lvl" },
@@ -38,28 +42,41 @@
       hideAllTalents: { fr: "Masquer les talents", en: "Hide Talents" },
       gameplay: { fr: "Gameplay", en: "Gameplay" },
       tips: { fr: "Conseils", en: "Tips" },
+      matchups: { fr: "Face aux autres héros", en: "Against other heroes" },
+      matchupsWip: { fr: "En cours de modification : ces listes peuvent encore changer.", en: "Work in progress: these lists may still change." },
+      strongAgainst: { fr: "Fort contre", en: "Strong against" },
+      weakAgainst: { fr: "Faible contre", en: "Weak against" },
       descUnavailable: { fr: "Description indisponible.", en: "Description unavailable." },
       loading: { fr: "Chargement...", en: "Loading..." },
       invalidId: { fr: "ID YouTube invalide", en: "Invalid YouTube ID" },
       loadError: { fr: "Impossible de charger la vidéo", en: "Cannot load the video" },
-      latestVideoTitle: { fr: "Dernières vidéos", en: "Latest Videos" },
-      patchAnalysisTitle: { fr: "Analyses Patch", en: "Patch Analyses" },
+      latestVideoTitle: { fr: "Dernière vidéo", en: "Latest video" },
+      previousVideos: { fr: "Vidéos précédentes", en: "Previous videos" },
+      latestBuilds: { fr: "Derniers builds mis à jour", en: "Latest updated builds" },
+      copyBuild: { fr: "Copier le build", en: "Copy the build" },
+      levelFull: { fr: "Niveau", en: "Level" },
+      updatedOn: { fr: "Mis à jour le", en: "Updated" },
+      byAuthor: { fr: "par", en: "by" },
+      patchAnalysisTitle: { fr: "Analyse du patch", en: "Patch analysis" },
       noVideosYet: { fr: "Aucune vidéo pour le moment.", en: "No videos yet." },
       copySuccess: { fr: "Build copié !", en: "Build copied!" },
       copyError: { fr: "Copie impossible", en: "Copy failed" },
       copyHint: { fr: "Clique pour copier", en: "Click to copy" },
       optionalTalents: { fr: "Options", en: "Options" },
       newBadge: { fr: "Nouveau", en: "New" },
+      newHero: { fr: "Nouveau héros", en: "New hero" },
+      newBuild: { fr: "Nouveau build : {n}", en: "New build: {n}" },
+      newBuilds: { fr: "Nouveaux builds : {n}", en: "New builds: {n}" },
       siteUpdateLabel: { fr: "Mise à jour", en: "Update" },
       updatedBadge: { fr: "Mis à jour", en: "Updated" },
       heroRotationTitle: { fr: "Rotation gratuite", en: "Free Rotation" },
-      heroRotationError: { fr: "Rotation indisponible pour le moment.", en: "Rotation unavailable right now." },
       knownIssues: { fr: "Bugs connus", en: "Known issues" },
       changelogTitle: { fr: "Ce qui a changé", en: "What's new" },
       changelogOpen: { fr: "Voir les changements", en: "See what changed" },
       changelogEmpty: { fr: "Rien de noté pour cette mise à jour.", en: "Nothing noted for this update." },
       footerNote: { fr: "Une erreur dans un build, un talent ou une description ?", en: "Spotted a mistake in a build, a talent or a description?" },
       footerContact: { fr: "Contact", en: "Contact" },
+      footerRights: { fr: "© 2026 Eowea, tous droits réservés sur le code et les textes du site. Heroes of the Storm, ses modèles 3D, ses images et ses icônes appartiennent à Blizzard Entertainment. Site de fan non officiel, sans lien avec Blizzard.", en: "© 2026 Eowea, all rights reserved on the site's code and texts. Heroes of the Storm, its 3D models, images and icons belong to Blizzard Entertainment. Unofficial fan site, not affiliated with Blizzard." },
       makeBuild: { fr: "Partager mon build", en: "Share my build" },
       myBuild: { fr: "Mon build", en: "My build" },
       myBuildHint: { fr: "Choisis un talent par palier. Le code se fabrique tout seul en dessous.", en: "Pick one Talent per tier. The code builds itself below." },
@@ -88,23 +105,79 @@
       previewBuild: { fr: "Voir le rendu", en: "Preview" },
       prevIssue: { fr: "Bug précédent", en: "Previous issue" },
       nextIssue: { fr: "Bug suivant", en: "Next issue" },
+      back: { fr: "Retour", en: "Back" },
+      prevHero: { fr: "Héros précédent", en: "Previous hero" },
+      nextHero: { fr: "Héros suivant", en: "Next hero" },
+      basicAbilities: { fr: "Capacités de base", en: "Basic abilities" },
+      heroicAbilities: { fr: "Héroïques", en: "Heroics" },
+      trait: { fr: "Trait", en: "Trait" },
+      // Écran de sélection de l'accueil.
+      seeBelow: { fr: "Vidéos et derniers builds", en: "Videos and latest builds" },
+      filterRole: { fr: "Rôle :", en: "Role:" },
+      filterUniverse: { fr: "Univers :", en: "Universe:" },
+      sortBy: { fr: "Tri :", en: "Sort:" },
+      sortName: { fr: "A-Z", en: "A-Z" },
+      sortRecent: { fr: "Récents", en: "Recent" },
+      sortNameHint: { fr: "Trier par ordre alphabétique", en: "Sort alphabetically" },
+      sortRecentHint: { fr: "Les builds mis à jour récemment d'abord", en: "Recently updated builds first" },
+      sortRelease: { fr: "Sortie", en: "Release" },
+      sortReleaseHint: { fr: "Trier par date de sortie, les derniers héros d'abord", en: "Sort by release date, newest heroes first" },
+      releasedOn: { fr: "Date de sortie\u00a0:", en: "Released" },
+      showAllHeroes: { fr: "Tout afficher", en: "Show all" },
+      randomHero: { fr: "Héros au hasard", en: "Random hero" },
+      homeTitle: { fr: "Eowea - Builds HotS", en: "Eowea - HotS Builds" },
+      pageTitle: { fr: "{n} : builds et talents HotS - Eowea", en: "{n}: HotS builds and talents - Eowea" },
+      seeBuild: { fr: "Voir le build", en: "See the build" },
+      gpuOffTitle: { fr: "Accélération matérielle non utilisée", en: "Hardware acceleration is not in use" },
+      gpuOffLight: { fr: "Les héros s'affichent en qualité réduite.", en: "Heroes are shown in low quality." },
+      gpuOffNone: { fr: "Les héros s'affichent en image, sans 3D.", en: "Heroes are shown as pictures, without 3D." },
+      gpuOffHelp: { fr: "Elle s'active dans les paramètres du navigateur.", en: "You can turn it on in the browser settings." },
+      disable3d: { fr: "Désactiver la 3D", en: "Turn 3D off" },
+      enable3d: { fr: "Activer la 3D", en: "Turn 3D on" },
+      disable3dHint: { fr: "Remplace les héros et le décor animés par des images, plus légères pour l'ordinateur", en: "Replaces the animated heroes and background with pictures, lighter for your computer" },
+      enable3dHint: { fr: "Affiche les héros et le décor en 3D animée", en: "Shows the heroes and the background in animated 3D" },
+      closeMessage: { fr: "Fermer le message", en: "Close the message" },
+      difficulty: { fr: "Difficulté", en: "Difficulty" },
+      difficulty1: { fr: "basse", en: "Easy" },
+      difficulty2: { fr: "moyenne", en: "Medium" },
+      difficulty3: { fr: "élevée", en: "Hard" },
+      difficulty4: { fr: "très élevée", en: "Very Hard" },
+      seeBuilds: { fr: "Voir les {n} builds", en: "See the {n} builds" },
     };
 
     /* =========================================================================
        MOTEUR DE L'APPLICATION
        ========================================================================= */
 
-//Détection automatique de la langue
+// La racine du site (« /builds/ »), où que l'on soit : chaque héros a son adresse, <racine>/<id>/,
+// et sa page (.github/scripts/pages.mjs). La <base> est figée en absolu : elle porte tous les
+// chemins relatifs du site, qui ne doivent pas suivre l'adresse quand on la réécrit.
+const RACINE = (() => {
+  const b = document.querySelector('base');
+  if (b) b.href = b.href;
+  return new URL('.', document.baseURI).pathname;
+})();
+// La page demandée, sous la racine : « jaina », « en/jaina » ou rien pour l'accueil.
+const pageDemandee = () => location.pathname.startsWith(RACINE) ? location.pathname.slice(RACINE.length).replace(/^index\.html$/, '') : '';
+// Les adresses anglaises sont sous « en/ » : un lien partagé garde sa langue, et son aperçu aussi.
+const racineLangue = () => RACINE + (state.lang === 'en' ? 'en/' : '');
+
+// Détection de la langue : celle que le visiteur a choisie, sinon celle de l'adresse, sinon
+// celle du navigateur (accueil sans « en/ »). Un moteur de recherche se dit toujours anglais :
+// il s'en tient à l'adresse, sans quoi il lirait la page française en anglais.
 const getInitialLang = () => {
       const saved = localStorage.getItem('eowea_lang');
       if (saved) return saved;
+      if (/^en(\/|$)/.test(pageDemandee())) return 'en';
+      if (pageDemandee() || /bot\b|crawler|spider/i.test(navigator.userAgent)) return 'fr';
       const browserLang = navigator.language || navigator.userLanguage;
       return (browserLang && browserLang.toLowerCase().startsWith('fr')) ? 'fr' : 'en';
     };
 
     const state = {
       search: '',
-      role: 'all',
+      // Rôles et univers choisis : plusieurs à la fois, aucun = tous.
+      roles: new Set(),
       heroId: null,
       buildIndex: 0,
       formId: null,
@@ -116,6 +189,10 @@ const getInitialLang = () => {
       // liste des héros à ceux où cet auteur a un build, puis les onglets d'un héros
       // à ses seuls builds.
       auteur: null,
+      // Écran de sélection de l'accueil : univers choisis, tri, et rotation gratuite seule.
+      univers: new Set(),
+      tri: 'nom',
+      gratuits: false,
       lang: getInitialLang()
     };
 
@@ -166,6 +243,13 @@ function markBuildSeen(heroId, build) {
     }
 }
 
+// Ce qu'annonce la pastille verte d'un portrait, en toutes lettres ; vide s'il n'y a rien de neuf.
+function nouveauteDe(hero) {
+    const neufs = indicesBuildsVisibles(hero).map(i => hero.builds[i]).filter(b => b.isNew);
+    if (neufs.length && !hasSeenBuildUpdate(hero)) return t(neufs.length > 1 ? 'newBuilds' : 'newBuild', { n: neufs.map(b => loc(b.label)).join(', ') });
+    return hero.isNew && !hasSeenHeroEntity(hero.id) ? t('newHero') : '';
+}
+
 // Marque tout comme "vu" d'un coup
 function markEverythingAsSeen(hero) {
     // 1. Marquer le héros comme vu
@@ -208,6 +292,7 @@ function markEverythingAsSeen(hero) {
     };
 
     const locRole = (r) => { const k = 'role_' + String(r).replace(/\s+/g, ''); return DICT[k] ? t(k) : r; };
+    const locRoleCourt = r => DICT['court_' + r] ? t('court_' + r) : locRole(r);
     function normalize(text) { return String(text||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(); }
     function initials(text) { return String(text||'').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase(); }
     function esc(v) { return String(v||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
@@ -293,7 +378,7 @@ function markEverythingAsSeen(hero) {
       return normalize(h.name?.fr).includes(q) || normalize(h.name?.en).includes(q)
           || compact(h.name?.fr).includes(qc) || compact(h.name?.en).includes(qc);
     }
-    function filteredHeroes() { const q=normalize(state.search), qc=compact(state.search); return visibleHeroes().filter(h=>(state.role==='all'||h.role===state.role)&&(!state.auteur||heroAUnBuildDe(h,state.auteur))&&heroMatchesSearch(h,q,qc)).sort((a,b)=>loc(a.name).localeCompare(loc(b.name),state.lang,{sensitivity:'base'})); }
+    function filteredHeroes() { const q=normalize(state.search), qc=compact(state.search); return visibleHeroes().filter(h=>(!state.roles.size||state.roles.has(h.role))&&(!state.auteur||heroAUnBuildDe(h,state.auteur))&&heroMatchesSearch(h,q,qc)).sort((a,b)=>loc(a.name).localeCompare(loc(b.name),state.lang,{sensitivity:'base'})); }
     // Les builds affichés pour un héros : tous, ou seulement ceux de l'auteur filtré.
     // Ce sont des indices dans hero.builds, pour que le reste du code n'ait rien à changer.
     function indicesBuildsVisibles(h) {
@@ -316,31 +401,41 @@ function markEverythingAsSeen(hero) {
       });
       return bestIdx;
     }
-    function ensureSelection() { const l=filteredHeroes(); if(state.heroId&&(!currentHero()||!l.some(h=>h.id===state.heroId))){state.heroId=null;state.buildIndex=0;} clampBuildIndex(currentHero()); }
+    function ensureSelection() { if(state.heroId&&!currentHero()){state.heroId=null;state.buildIndex=0;} clampBuildIndex(currentHero()); }
 
     function updateStaticLang() {
       const el = id => { const e = $(id); if (e) return e; return { textContent: '', placeholder: '' }; };
-      el('heroesTitle').textContent = t('heroesTitle');
       el('heroesNote').textContent = t('heroesNote');
       els.searchInput.placeholder = t('searchPlaceholder');
       document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.lang === state.lang));
+      $('retourBtn').textContent = t('back');
+      els.homeBtn.href = racineLangue();
     }
+
+    /* Sur la page d'un héros, la liste n'apparaît que le temps d'une recherche, par-dessus la
+       page : les résultats s'y affichent. Un héros choisi, un clic ailleurs ou Échap la referme. */
+    const layout = document.querySelector('.layout');
+    function listeProvisoire(ouverte) { layout.classList.toggle('liste-provisoire', ouverte); }
+    els.searchInput.addEventListener('input', () => listeProvisoire(!!els.searchInput.value.trim()));
+    document.addEventListener('pointerdown', e => { if (!e.target.closest('.sidebar, .search-wrap')) listeProvisoire(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') listeProvisoire(false); });
 
     // Pied de page : une phrase et un lien vers la page de contact. Il arrive masqué
     // depuis le HTML pour qu'une bande de panneau vide ne clignote pas au chargement,
     // et on ne l'affiche qu'une fois rempli.
-    // Le lien emporte le fragment courant : la page de contact s'en sert pour offrir
+    // Le lien emporte le héros ouvert et le fragment courant : la page de contact s'en sert pour offrir
     // un retour sur le héros qu'on était en train de lire. D'où l'appel en toute fin
     // de renderAll(), après updateHash() — avant, le fragment serait encore le précédent.
     function renderFooter() {
       const pied = $('siteFooter');
       if (!pied) return;
-      const retour = (location.hash || '').replace(/^#/, '');
-      const cible = 'contact.html' + (retour ? '?retour=' + encodeURIComponent(retour) : '');
+      const retour = (state.heroId ? looseHashEncode(state.heroId) + '/' : '') + (location.hash || '').replace(/^#/, '');
+      const cible = 'contact.html?lang=' + state.lang + (retour ? '&retour=' + encodeURIComponent(retour) : '');
       pied.innerHTML = `<span class="footer-note">${escapeHtml(t('footerNote'))}</span>`
         + `<a class="footer-link" href="${escapeHtml(cible)}">`
         + `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 7 9 6 9-6"/></svg>`
-        + `<span>${escapeHtml(t('footerContact'))}</span></a>`;
+        + `<span>${escapeHtml(t('footerContact'))}</span></a>`
+        + `<p class="footer-droits">${escapeHtml(t('footerRights'))}</p>`;
       pied.hidden = false;
     }
 
@@ -457,8 +552,23 @@ function markEverythingAsSeen(hero) {
       const de = /^[aeiouyàâäéèêëîïôöùûü]/i.test(nom) ? "d'" : 'de ';
       return t('buildsBy').replace('{n}', de + nom);
     }
+    // Les icônes de rôle du jeu, dans l'ordre de assets/heroes/roles.png. Elles prennent la
+    // couleur du texte. Un rôle inconnu garde son nom en toutes lettres.
+    const ICONES_ROLES = ['AssassinDistance', 'AssassinMelee', 'Tank', 'Bruiser', 'Healer', 'Support'];
+    function iconeRole(r) {
+      const i = ICONES_ROLES.indexOf(r);
+      return i < 0 ? esc(locRoleCourt(r)) : `<span class="icone-role" style="--i:${i}"></span>`;
+    }
     function renderFilters() {
-      const puces = roles().map(r=>`<button class="filter-chip${state.role===r?' active':''}" type="button" data-role="${r}">${locRole(r)}</button>`).join('');
+      const ordre = ['all', 'AssassinDistance', 'AssassinMelee', 'Tank', 'Bruiser', 'Healer', 'Support'];
+      const rang = r => { const i = ordre.indexOf(r); return i < 0 ? 99 : i; };
+      if ($('heroesTitle')) $('heroesTitle').textContent = locRole(state.roles.size === 1 ? [...state.roles][0] : 'all');
+      const base = visibleHeroes().filter(h => !state.auteur || heroAUnBuildDe(h, state.auteur));
+      const puces = roles().sort((a, b) => rang(a) - rang(b)).map(r => {
+        const nb = base.filter(h => r === 'all' || h.role === r).length;
+        const nom = `${locRole(r)} (${nb})`, actif = r === 'all' ? !state.roles.size : state.roles.has(r);
+        return `<button class="filter-chip${actif?' active':''}" type="button" data-role="${r}" title="${esc(nom)}" aria-label="${esc(nom)}" aria-pressed="${actif}">${r === 'all' ? locRoleCourt(r) : iconeRole(r)}</button>`;
+      }).join('');
       // Le filtre auteur s'affiche à côté des rôles tant qu'il est actif : on voit sur
       // toutes les pages pourquoi la liste est réduite, et on le retire d'un clic.
       const auteur = state.auteur
@@ -495,38 +605,114 @@ function markEverythingAsSeen(hero) {
         }
         // ---------------------------------------
 
-        return `
-        <button class="hero-link${h.id===state.heroId?' active':''}" type="button" data-hero-id="${h.id}">
-            <div class="portrait-wrapper" style="position: relative; flex-shrink: 0; display: flex;">
-                <div class="portrait" data-fallback="${esc(initials(loc(h.name)))}">
-                    <img src="${h.portrait}" alt="${esc(loc(h.name))}" loading="lazy" onerror="this.parentNode.classList.add('fallback');this.remove();" />
-                </div>
-                ${badgeHtml} 
-            </div>
-            <div class="hero-meta">
-                <div class="hero-name-row">
-                    <div class="hero-name">${esc(loc(h.name))}</div>
-                    ${bCount > 0 ? `<span class="build-count-badge">${bCount} Build${bCount > 1 ? 's' : ''}</span>` : ''}
-                </div>
-                <div class="hero-role">${esc(locRole(h.role))}</div>
-            </div>
-        </button>`;
+        // Sans badge, la ligne rappelle le rôle — inutile quand on filtre déjà dessus.
+        const fin = badgeHtml || (state.roles.size !== 1 ? `<span class="hero-role" title="${esc(locRole(h.role))}">${iconeRole(h.role)}</span>`
+          : (bCount > 1 ? `<span class="hero-role">${bCount} builds</span>` : ''));
+        const ban = banniereDe(h);
+        return `<a class="hero-link${ban.classe.includes('art-portrait')?' sans-art':''}${h.id===state.heroId?' active':''}" style="--teinte:${ban.teinte};--art:url(${esc(ban.src)})" href="${racineLangue()}${esc(h.id)}/" data-hero-id="${h.id}"${h.id===state.heroId?' aria-current="true"':''}>`
+            + `<span class="portrait" data-fallback="${esc(initials(loc(h.name)))}"><img src="${h.portrait}" alt="" loading="lazy" onerror="this.parentNode.classList.add('fallback');this.remove();" /></span>`
+            + `<span class="hero-name">${esc(loc(h.name))}</span>${fin}</a>`;
     }).join('');
 }
 
-function ftHTML({cls,title,desc,demoId,inner}) { 
+// Amène le héros ouvert dans la partie visible de la liste, qui a son propre défilement.
+function montrerHerosActif() {
+    const liste = els.heroList, a = liste.querySelector('.hero-link.active');
+    if (!a) return;
+    const haut = a.offsetTop, bas = haut + a.offsetHeight;
+    if (haut < liste.scrollTop || bas > liste.scrollTop + liste.clientHeight) liste.scrollTop = haut - liste.clientHeight / 2;
+}
+
+// La touche affichée dans le titre de l'infobulle : le trait est en D, les héroïques en R.
+// Un talent n'en a une que s'il donne un sort du même nom, comme les héroïques.
+function toucheDe(title) {
+  const nom = loc(title), sorts = currentHero()?.spells || [];
+  const s = sorts.find(x => x.name === title) || sorts.find(x => loc(x.name) === nom);
+  if (!s) return '';
+  const k = uiSpellKey(s.key);
+  return k === 'TRAIT' ? 'D' : k.replace(/^R\d$/, 'R');
+}
+function donneesBulle(title, desc, demoId) {
   const dStr = String(demoId||'').toLowerCase();
   // On vérifie si c'est un GIF, un WEBP ou un MP4
   const isMedia = dStr.endsWith('.gif') || dStr.endsWith('.webp') || dStr.endsWith('.mp4');
   const finalDemo = isMedia ? demoId : parseYouTubeId(demoId||'');
   
-  return `<button class="${cls}" type="button" aria-label="${esc(loc(title))}" data-floating-title="${esc(loc(title))}" data-floating-description="${esc(loc(desc)||t('descUnavailable'))}" data-floating-demo="${esc(finalDemo)}">${inner}</button>`; 
+  return `data-floating-title="${esc(loc(title))}" data-floating-description="${esc(loc(desc)||t('descUnavailable'))}" data-floating-demo="${esc(finalDemo)}" data-floating-key="${esc(toucheDe(title))}"`;
+}
+function ftHTML({cls,title,desc,demoId,inner}) {
+  return `<button class="${cls}" type="button" aria-label="${esc(loc(title))}" ${donneesBulle(title, desc, demoId)}>${inner}</button>`;
 }
 
-function renderSpells(sp=[]) {
-      if(!sp.length) return '';
-      return `<div class="spell-strip">${sp.map(s=>`<div class="spell-item">${ftHTML({cls:'spell-trigger floating-trigger',title:s.name,desc:s.description,demoId:s.demoYoutubeId||s.demoYoutubeUrl,inner:`<div class="spell-icon" data-fallback="${esc(uiSpellKey(s.key)||initials(loc(s.name)))}"><img src="${s.icon||svgBadge(loc(s.name))}" alt="${esc(loc(s.name))}" loading="lazy" onerror="this.parentNode.classList.add('fallback');this.remove();" /></div>`})}<div class="spell-name">${esc(uiSpellKey(s.key)||'')}</div></div>`).join('')}</div>`;
-    }
+/* Les sorts et talents cités dans un texte : chaque nom ouvre l'infobulle au survol. Rien à
+   écrire dans data.js, les noms sont reconnus tels qu'ils y figurent. Deux cas :
+   - le nom exact ; un sort passe avant le talent du même nom ;
+   - un trait en minuscules après un petit mot (« ta fureur », « en mode siège »). */
+const citationsParHeros = new Map();
+function citationsDe(hero) {
+  const cle = hero.id + '|' + state.lang;
+  if (citationsParHeros.has(cle)) return citationsParHeros.get(cle);
+  const plat = s => String(s || '').replace(/\s+/g, ' ').replace(/’/g, "'").trim();
+  const motif = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '\\s+').replace(/'/g, "['’]");
+  const noms = new Map(), traits = new Map();
+  for (const x of [...(hero.spells || []), ...(hero.talentPool || [])]) {
+    const nom = plat(loc(x.name));
+    if (!nom) continue;
+    if (!noms.has(nom.toLowerCase())) noms.set(nom.toLowerCase(), [nom, x]);
+    if (x.key === 'Trait') traits.set(nom.toLowerCase(), [nom, x]);
+  }
+  // La majuscule du premier mot est exigée (sauf pour un trait), celle des suivants est libre.
+  const libre = s => s.replace(/(?<=\\s\+)\p{L}/gu, c => `[${c.toLowerCase()}${c.toUpperCase()}]`);
+  const liste = (m, f) => [...m.values()].map(v => f(v[0])).sort((a, b) => b.length - a.length).map(n => libre(motif(n))).join('|') || '(?!)';
+  const petits = "le|la|les|un|une|son|sa|ses|ton|ta|tes|du|de|en|the|his|her|your|an?";
+  const re = new RegExp(`(?<![\\p{L}\\p{N}])(?:(?<nom>${liste(noms, n => n)})|(?<=(?<![\\p{L}])(?:${petits})\\s)(?<trait>${liste(traits, n => n.toLowerCase())}))(?![\\p{L}\\p{N}])`, 'gu');
+  const r = { re, noms, traits, plat };
+  citationsParHeros.set(cle, r);
+  return r;
+}
+function lierSorts(hero, texte) {
+  const s = String(texte || '');
+  const { re, noms, traits, plat } = citationsDe(hero);
+  let html = '', fin = 0;
+  for (const m of s.matchAll(re)) {
+    const { nom, trait } = m.groups;
+    const x = nom ? noms.get(plat(nom).toLowerCase())[1] : traits.get(plat(trait).toLowerCase())[1];
+    html += esc(s.slice(fin, m.index)) + `<span class="cite-sort floating-trigger" tabindex="0" ${donneesBulle(x.name, x.description, x.demoYoutubeId || x.demoYoutubeUrl)}>${esc(m[0])}</span>`;
+    fin = m.index + m[0].length;
+  }
+  return html + esc(s.slice(fin));
+}
+
+const imageIcone = (x) => `<img src="${x.icon||svgBadge(loc(x.name))}" alt="" loading="lazy" onerror="this.parentNode.classList.add('fallback');this.remove();" />`;
+
+// Les sorts de la forme choisie, pour un héros qui en a plusieurs.
+const sortsAffiches = h => (h.spells || []).filter(s => !(h.forms || []).length || !s.form || [].concat(s.form).includes(state.formId));
+
+/* La carte des sorts : une rangée de touches, décrites dans l'infobulle. */
+function renderCarteSorts(h) {
+  const el = $('carteSorts');
+  if (!el) return;
+  const forms = h.forms || [];
+  if (forms.length && !forms.some(f => f.id === state.formId)) state.formId = forms[0].id;
+  if (!forms.length) state.formId = null;
+  const formes = forms.length ? `<div class="form-switcher">${forms.map(f => `<button type="button" class="form-switch-btn${f.id===state.formId?' active':''}" data-form-id="${esc(f.id)}">${esc(loc(f.label))}</button>`).join('')}</div>` : '';
+  // Rangés comme dans le jeu : capacités de base, héroïques, trait (sa touche est D).
+  const genre = s => { const k = uiSpellKey(s.key); return k === 'TRAIT' ? 'trait' : /^R\d?$/.test(k) ? 'heroique' : 'base'; };
+  const sort = s => {
+    const g = genre(s), touche = g === 'trait' ? 'D' : g === 'heroique' ? 'R' : uiSpellKey(s.key);
+    return `<div class="spell-item">` + ftHTML({
+      cls: 'spell-trigger floating-trigger', title: s.name, desc: s.description, demoId: s.demoYoutubeId || s.demoYoutubeUrl,
+      inner: `<span class="spell-icon" data-fallback="${esc(touche || initials(loc(s.name)))}">${imageIcone(s)}</span><span class="spell-touche${touche ? '' : ' est-vide'}">${esc(touche)}</span><span class="spell-name">${esc(loc(s.name))}</span>`
+    }) + `</div>`;
+  };
+  const groupes = [['base', 'basicAbilities'], ['heroique', 'heroicAbilities'], ['trait', 'trait']].map(([g, titre]) => {
+    const sorts = sortsAffiches(h).filter(s => genre(s) === g);
+    return sorts.length ? `<section class="spell-groupe est-${g}" style="--n:${sorts.length}"><h4>${t(titre)}</h4><div>${sorts.map(sort).join('')}</div></section>` : '';
+  }).join('');
+  el.innerHTML = `<h3 class="carte-titre">${t('gameplay')}</h3><p>${lierSorts(h, loc(h.gameplay))}</p>${formes}`
+    + (groupes ? `<div class="spell-strip">${groupes}</div>` : '');
+  bindFloatingTriggers(el);
+}
 // Chromie débloque ses talents deux niveaux avant tout le monde. Le palier stocké
 // dans data.js reste celui du jeu (1, 4, 7, 10, 13, 16, 20) — c'est lui qui porte
 // les codes de build et l'admin — mais on affiche le niveau réel, listé dans
@@ -573,36 +759,30 @@ function carteTalent(tal, niveau, altHtml = '') {
     + `<div class="talent-title-card">${esc(loc(tal.name))}</div>${altHtml}</article>`;
 }
 
-/* Le plateau du build : une colonne par palier, le talent retenu en tête.
-   Chaque colonne porte aussi les autres talents de son palier, masqués jusqu'à ce
-   qu'on déplie — le plateau s'allonge alors vers le bas sans changer de largeur,
-   ce qui laisse intacte la logique de centrage de syncTalentBoards(). */
+/* Le plateau du build : une colonne par palier, le talent retenu en tête, ses options
+   dessous. Chaque colonne porte aussi les autres talents de son palier, masqués jusqu'à
+   ce qu'on déplie avec « Voir tous les talents ». Tout se lit dans l'infobulle. Sert aux
+   builds du site comme à la vue d'un build partagé. */
 function renderTalentBoard(hero, ts=[]) {
       if(!ts.length) return `<div class="empty-state">${t('emptyTalents')}</div>`;
       const pool = (hero && hero.talentPool) || [];
+      const bulle = (x, cls, inner) => ftHTML({ cls: cls + ' floating-trigger', title: x.name, desc: x.description, demoId: x.demoYoutubeId || x.demoYoutubeUrl, inner });
+      const image = x => `<span class="hexa"><span class="hexa-img" data-fallback="${esc(initials(loc(x.name)))}">${imageIcone(x)}</span></span>`;
 
-      return `<section class="talent-board-wrap" id="talentBoard"><div class="talent-board-scroller"><div class="talent-board-track">${ts.map(tData => {
-        let altHtml = '';
-        if (tData.alternatives && tData.alternatives.length > 0) {
-          const alts = tData.alternatives.slice(0, 3).map(alt => ftHTML({
-            cls: 'talent-trigger alt-talent floating-trigger',
-            title: alt.name,
-            desc: alt.description,
-            demoId: alt.demoYoutubeId || alt.demoYoutubeUrl,
-            inner: `<div class="talent-icon" data-fallback="${esc(initials(loc(alt.name)))}"><img src="${alt.icon||svgBadge(loc(alt.name))}" alt="${esc(loc(alt.name))}" loading="lazy" onerror="this.parentNode.classList.add('fallback');this.remove();" /></div>`
-          })).join('');
-          altHtml = `<div class="talent-alternatives"><div class="talent-alternatives-label">${t('optionalTalents')}</div>${alts}</div>`;
-        }
-
-        const tete = carteTalent(tData, tData.level, altHtml);
-        // Les autres talents du même palier, celui du build excepté.
-        const palier = tData.niveauBrut != null ? tData.niveauBrut : tData.level;
-        const autres = pool.filter(p => p.level === palier && p.id !== tData.id)
-          .map(p => carteTalent(p, null)).join('');
-        return `<div class="talent-column">${tete}`
-          + (autres ? `<div class="talent-column-extra">${autres}</div>` : '')
+      const colonnes = ts.map(x => {
+        const options = (x.alternatives || []).slice(0, 3);
+        const palier = x.niveauBrut != null ? x.niveauBrut : x.level;
+        const autres = pool.filter(p => p.level === palier && p.id !== x.id);
+        return `<div class="talent-column">`
+          + bulle(x, 'talent', `<span class="talent-niveau">${t('levelFull')} ${esc(String(x.level))}</span>${image(x)}<span class="talent-nom">${esc(loc(x.name))}</span>`)
+          + (options.length ? `<div class="talent-options"><span class="talent-options-titre">${t('optionalTalents')}</span><div>${options.map(o => bulle(o, 'talent-option', image(o))).join('')}</div></div>` : '')
+          + (autres.length ? `<div class="talent-column-extra">${autres.map(p => carteTalent(p, null)).join('')}</div>` : '')
           + `</div>`;
-      }).join('')}</div></div></section>`;
+      }).join('');
+
+      const lien = pool.length > ts.length
+        ? `<button class="btn talent-table-link" type="button" id="talentTableToggle" aria-expanded="false" aria-controls="talentBoard">${t('showAllTalents')}</button>` : '';
+      return `<section class="plateau" id="talentBoard"><div class="plateau-rangee">${colonnes}</div></section>${lien}`;
     }
 
 /* Le même plateau, pour un héros qui n'a pas encore de build : faute de talent retenu,
@@ -642,6 +822,11 @@ function renderBuildCode(b) {
       >${code}</button>
     </div>
   `;
+}
+// Le même bouton que renderBuildCode(), avec un libellé clair à la place du code.
+function boutonCopier(code) {
+  if (!code) return '';
+  return `<button class="build-code-box bouton-or" type="button" title="${esc(code)}" data-build-code="${esc(code)}" data-copy-default="${esc(t('copyBuild'))}" draggable="false">${esc(t('copyBuild'))}</button>`;
 }
     /* Copie le lien de partage d'un build maison. Même repli que pour le code :
        navigator.clipboard est refusé hors contexte sécurisé, d'où le textarea. */
@@ -827,7 +1012,7 @@ function renderGuide(h) {
       ` : '';
       return `<section class="video-group combo-video-section"><div class="combo-carousel">${slides}${navHtml}</div></section>`;
     }
-    function renderBuildVideos(h,b) { const wg=hasGuide(h); return `<section class="videos-layout${wg?' with-guide':''}">${wg?renderGuide(h):''}${renderVideoCards(b.videos)}</section>`; }
+    function renderBuildVideos(h,b) { const wg=hasGuide(h); if (!wg && !(b.videos||[]).length) return ''; return `<section class="videos-layout${wg?' with-guide':''}">${wg?renderGuide(h):''}${renderVideoCards(b.videos)}</section>`; }
 
 /* =========================================================================
    FAIRE MON BUILD
@@ -933,8 +1118,7 @@ function texteVersOptions(hero, texte) {
 
 function lienDuBuild(hero, code, opts) {
   const suffixe = optionsVersTexte(hero, opts || {});
-  return location.origin + location.pathname + '#' + looseHashEncode(hero.id)
-    + '/' + looseHashEncode(code) + (suffixe ? '/' + suffixe : '') + '/';
+  return location.origin + racineLangue() + looseHashEncode(hero.id) + '/#' + looseHashEncode(code) + (suffixe ? '/' + suffixe : '') + '/';
 }
 
 /* Les choix du visiteur remis dans la forme que renderTalentBoard attend : un talent
@@ -958,12 +1142,6 @@ function renderCustomView(hero) {
   const opts = (state.custom && state.custom.opts) || {};
   const talents = talentsDepuisCustom(hero, picks, opts);
   const code = codeDepuisPicks(hero, picks);
-  const aDesTalentsEnPlus = (hero.talentPool || []).length > talents.length;
-
-  const lienTalents = aDesTalentsEnPlus
-    ? `<button class="talent-table-link" type="button" id="talentTableToggle" aria-expanded="false" aria-controls="talentBoard">${t('showAllTalents')}</button>`
-    : '';
-
   return `<div class="build-tabs-rangee">`
       + `<div class="build-tabs"><div class="build-tab-wrapper">`
         + `<button class="build-tab active" type="button" disabled>${esc(t('customBuildBadge'))}</button>`
@@ -973,18 +1151,15 @@ function renderCustomView(hero) {
         // builds d'Eowea : ce bouton est sa seule porte d'entrée.
         + ((hero.builds || []).length
             ? `<button class="btn" type="button" id="monBuildRecommandes">${esc(t('seeRecommended'))}</button>` : '')
-        + `<button class="btn faire-mon-build" type="button" id="monBuildEditer">${esc(t('editThisBuild'))}</button>`
+        + `<button class="btn" type="button" id="monBuildEditer">${esc(t('editThisBuild'))}</button>`
+        + (code ? `<button class="btn" type="button" id="monBuildPartage" data-share-url="${esc(lienDuBuild(hero, code, opts))}">${esc(t('shareLink'))}</button>` : '')
+        + boutonCopier(code)
       + `</div>`
     + `</div>`
     // On dit d'où vient ce build : sans ça, un lien partagé passerait pour une
     // recommandation d'Eowea.
-    + `<div class="build-summary">${esc(t('customBuildIntro'))}</div>`
-    + lienTalents
-    + renderTalentBoard(hero, talents)
-    + (code ? renderBuildCode({ buildCode: code, buildCodeTitle: { fr: t('myBuildCodeTitle'), en: t('myBuildCodeTitle') } }) : '')
-    + (code ? `<div class="mon-build-partage-ligne">`
-        + `<button class="btn mon-build-partage" type="button" id="monBuildPartage" data-share-url="${esc(lienDuBuild(hero, code, opts))}">${esc(t('shareLink'))}</button>`
-      + `</div>` : '');
+    + `<div class="build-resume"><p class="build-summary">${esc(t('customBuildIntro'))}</p>${code ? `<div class="build-date"><code>${esc(code)}</code></div>` : ''}</div>`
+    + renderTalentBoard(hero, talents);
 }
 
 function renderCustomBuilder(hero) {
@@ -1050,6 +1225,7 @@ function renderBuildSection(hero) {
     const complet = !!codeDepuisPicks(hero, state.custom.picks || {});
     const enEdition = state.custom.mode === 'edition' || !complet;
     el.innerHTML = enEdition ? renderCustomBuilder(hero) : renderCustomView(hero);
+    if ($('buildVideos')) $('buildVideos').innerHTML = '';
     bindFloatingTriggers();
     queueLayoutSync();
     return;
@@ -1100,30 +1276,19 @@ const tabsHtml = sortedBuildIndices.map(i => {
 }).join('');
   // -------------------------
 
-  // La ligne sous les onglets : la date de mise à jour quand il y en a une, puis
+  // À droite du résumé : le code, la date de mise à jour quand il y en a une, et
   // toujours l'auteur — un build sans date reste attribué.
   const dateHtml = `<div class="build-date">`
-    + (b.updatedAt
-        ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg> ${t('lastUpdate')} ${esc(loc(b.updatedAt))}<span class="build-date-sep" aria-hidden="true">·</span>`
-        : '')
-    + `<span class="build-auteur">${esc(t('buildAuthor'))} <strong>${esc(auteurDuBuild(b))}</strong></span>`
-    + `</div>`;
-  
-  // Lien discret posé au-dessus du plateau : il reste en place pendant que les colonnes
-  // s'allongent sous lui, sans que le bouton se dérobe sous le curseur au moment du clic.
-  const talents = resolveBuildTalents(hero, b);
-  const aDesTalentsEnPlus = (hero.talentPool || []).length > talents.length;
-  const lienTalents = aDesTalentsEnPlus
-    ? `<button class="talent-table-link" type="button" id="talentTableToggle" aria-expanded="false" aria-controls="talentBoard">${t('showAllTalents')}</button>`
-    : '';
+    + (b.buildCode ? `<code>${esc(b.buildCode)}</code>` : '')
+    + `<span>${b.updatedAt && loc(b.updatedAt) ? esc(t('updatedOn')) + ' ' + esc(loc(b.updatedAt)) + ', ' : ''}${esc(t('byAuthor'))} <strong>${esc(auteurDuBuild(b))}</strong></span></div>`;
 
-  // Les onglets à gauche, « Partager mon build » à droite : le bouton reste visible
-  // quel que soit le nombre de builds du héros.
+  // Les onglets à gauche, les deux actions à droite.
   const rangeeOnglets = `<div class="build-tabs-rangee">`
     + `<div class="build-tabs">${tabsHtml}</div>`
-    + `<button class="btn faire-mon-build" type="button" id="faireMonBuild">${esc(t('makeBuild'))}</button>`
+    + `<div class="mon-build-actions"><button class="btn faire-mon-build" type="button" id="faireMonBuild">${esc(t('makeBuild'))}</button>${boutonCopier(b.buildCode)}</div>`
     + `</div>`;
-  el.innerHTML=`${rangeeOnglets}${dateHtml}<div class="build-summary">${esc(loc(b.summary))}</div>${lienTalents}${renderTalentBoard(hero,talents)}${renderBuildCode(b)}${renderBuildVideos(hero,b)}`;
+  el.innerHTML = `${rangeeOnglets}<div class="build-resume"><p class="build-summary">${lierSorts(hero, loc(b.summary))}</p>${dateHtml}</div>${renderTalentBoard(hero, resolveBuildTalents(hero, b))}`;
+  if ($('buildVideos')) $('buildVideos').innerHTML = renderBuildVideos(hero, b);
   // Le build qu'on vient d'afficher est désormais vu : son badge disparaîtra au prochain
   // rendu. Le marquage est différé pour qu'il reste visible sur celui-ci.
   if (b.isNew) setTimeout(() => markBuildSeen(hero.id, b), 0);
@@ -1133,20 +1298,58 @@ const tabsHtml = sortedBuildIndices.map(i => {
 }
 
 function renderHomeVideoSections() {
-  const col = (titleKey, source) => `
-    <div class="video-group" id="${source.colonne}">
-      <h2 class="section-title" style="text-align:center;margin-bottom:16px;">${t(titleKey)}</h2>
-      ${contenuColonneVideos(source)}
-    </div>`;
-
-  const rotationHtml = STREAMER_CONFIG.showHeroRotation !== false ? renderHeroRotationSection() : '';
   chargerVideosAuto();
-  return `<div class="videos-layout with-guide">${col('latestVideoTitle', SOURCES_VIDEOS[0])}${col('patchAnalysisTitle', SOURCES_VIDEOS[1])}</div>${renderListeAuteurs()}${rotationHtml}`;
+  return `${renderSelection()}<div class="bloc accueil"><div id="videosAccueil">${contenuVideosAccueil()}</div>${renderDerniersBuilds()}${renderListeAuteurs()}</div>`;
 }
 
-function contenuColonneVideos(source) {
-  const markup = buildYoutubeCarouselMarkup(videosDeSource(source), source.contexte);
-  return markup ? `<section class="guide-video-section">${markup}</section>` : `<div class="empty-state">${t('noVideosYet')}</div>`;
+// Un lien vers YouTube, mesuré comme ceux des carrousels (même contexte, même chemin).
+function lienVideo(v, contexte, classe, interieur) {
+  const id = idVideo(v);
+  return `<a class="${classe}" data-yt-id="${esc(id)}" data-video-track="${esc(videoSlug(v, id, contexte))}" data-video-title="${esc(videoTitreStable(v, id))}" href="https://www.youtube.com/watch?v=${esc(id)}" target="_blank" rel="noopener noreferrer">${interieur}</a>`;
+}
+
+// La dernière vidéo en grand ; à côté, l'analyse du patch et les vidéos précédentes.
+function contenuVideosAccueil() {
+  const [derniere, ...autres] = videosDeSource(SOURCES_VIDEOS[0]).filter(idVideo);
+  const patchs = videosDeSource(SOURCES_VIDEOS[1]).filter(idVideo);
+  if (!derniere && !patchs.length) return `<div class="empty-state">${t('noVideosYet')}</div>`;
+  // Toutes les vidéos n'ont pas de miniature haute définition : YouTube renvoie alors
+  // une image grise de 120 px, qu'on remplace par la miniature ordinaire.
+  const grande = (v, contexte) => lienVideo(v, contexte, 'video-grande',
+    `<span class="vignette"><img src="https://i.ytimg.com/vi/${esc(idVideo(v))}/maxresdefault.jpg" alt="" onload="if(this.naturalWidth<=120)this.src='${ytThumb(idVideo(v))}'" onerror="this.onerror=null;this.src='${ytThumb(idVideo(v))}'" /></span><span class="video-titre">${esc(loc(v.title))}</span>`);
+  const ligne = contexte => v => lienVideo(v, contexte, 'video-ligne', `<span class="vignette"><img src="${ytThumb(idVideo(v))}" alt="" loading="lazy" /></span><span>${esc(loc(v.title))}</span>`);
+  const cadre = (titre, contenu) => `<section class="carte"><h2 class="carte-titre">${titre}</h2>${contenu}</section>`;
+  const cote = (patchs.length ? cadre(t('patchAnalysisTitle'), patchs.map(ligne('patch')).join('')) : '')
+    + (autres.length ? cadre(t('previousVideos'), autres.slice(0, 3).map(ligne('derniere')).join('')) : '');
+  return `<div class="videos-accueil">${derniere ? cadre(t('latestVideoTitle'), grande(derniere, 'derniere')) : ''}${cote ? `<div class="videos-cote">${cote}</div>` : ''}</div>`;
+}
+
+/* Les builds touchés le plus récemment, un par héros. L'ordre vient de la date
+   affichée (« 8 Décembre 2026 ») : c'est la seule que porte un build. */
+const MOIS_FR = ['janvier', 'fevrier', 'mars', 'avril', 'mai', 'juin', 'juillet', 'aout', 'septembre', 'octobre', 'novembre', 'decembre'];
+function rangDate(texte) {
+  const m = normalize(texte).match(/^(\d{1,2})(?:er)? ([a-z]+) (\d{4})$/);
+  const mois = m ? MOIS_FR.indexOf(m[2]) : -1;
+  return mois < 0 ? 0 : Number(m[3]) * 10000 + (mois + 1) * 100 + Number(m[1]);
+}
+function renderDerniersBuilds() {
+  const liste = visibleHeroes().filter(h => !state.auteur || heroAUnBuildDe(h, state.auteur)).map(h => {
+    const plus = indicesBuildsVisibles(h).map(i => ({ h, i, b: h.builds[i], r: rangDate((h.builds[i].updatedAt || {}).fr) })).sort((a, b) => b.r - a.r)[0];
+    return plus && plus.r ? plus : null;
+  }).filter(Boolean).sort((a, b) => b.r - a.r).slice(0, 6);
+  if (!liste.length) return '';
+  return `<section class="carte"><h2 class="carte-titre">${t('latestBuilds')}</h2><div class="recents">${liste.map(({ h, i, b }) => {
+    const ban = banniereDe(h);
+    return `<button type="button" class="recent" style="--teinte:${ban.teinte}" data-recent-hero="${esc(h.id)}" data-recent-build="${i}">${artDeFiche(h)}`
+      + `<strong>${esc(loc(h.name))}</strong><span>${esc(loc(b.label))}</span><span>${esc(loc(b.updatedAt))}</span></button>`;
+  }).join('')}</div></section>`;
+}
+
+// L'illustration d'un héros, ou son portrait s'il n'en a pas (voir bannieres.js).
+function banniereDe(h) {
+  const teinte = typeof BANNIERES !== 'undefined' ? BANNIERES[h.id] : undefined;
+  return teinte == null ? { src: h.portrait, teinte: 250, classe: 'art art-portrait' }
+    : { src: `assets/heroes/banners/${h.id}.webp`, teinte, classe: 'art' };
 }
 
 /* =========================================================================
@@ -1164,8 +1367,8 @@ function contenuColonneVideos(source) {
    même façon : la section n'est jamais vide.
    ========================================================================= */
 const SOURCES_VIDEOS = [
-  { colonne: 'colonneDernieresVideos', contexte: 'derniere', cle: 'derniere', secours: 'latestVideos', exclure: 'patch' },
-  { colonne: 'colonneAnalysesPatch', contexte: 'patch', cle: 'patch', secours: 'patchVideos' }
+  { cle: 'derniere', secours: 'latestVideos', exclure: 'patch' },
+  { cle: 'patch', secours: 'patchVideos' }
 ];
 let videosAuto = null;            // contenu de videos.json, une fois lu
 let videosAutoDemandees = false;
@@ -1194,34 +1397,26 @@ function chargerVideosAuto() {
     .then(data => {
       if (!data) return;
       videosAuto = data;
-      SOURCES_VIDEOS.forEach(rafraichirColonneVideos);
+      // Seulement si l'accueil est affiché.
+      const zone = $('videosAccueil');
+      if (zone) zone.innerHTML = contenuVideosAccueil();
     });
-}
-
-// Remplace seulement la colonne concernée si l'accueil est affiché.
-function rafraichirColonneVideos(source) {
-  const colonne = document.getElementById(source.colonne);
-  if (!colonne) return;
-  const titre = colonne.querySelector('.section-title');
-  colonne.innerHTML = '';
-  colonne.appendChild(titre);
-  colonne.insertAdjacentHTML('beforeend', contenuColonneVideos(source));
-  bindComboCarousel();
 }
 
 // « Voir les builds de : » — un bouton par auteur, avec le nombre de héros où il a un
 // build. Un clic filtre la liste des héros ; un second clic sur le même le retire.
 function renderListeAuteurs() {
   const auteurs = listeAuteurs();
-  if (!auteurs.length) return '';
+  // Avec un seul auteur, il n'y a rien à choisir : la carte revient dès qu'il y en a deux.
+  if (auteurs.length < 2) return '';
   const puces = auteurs.map(a => {
     const actif = memeAuteur(a.nom, state.auteur);
     const nb = (a.nbHeros > 1 ? t('authorHeroCount') : t('authorHeroCountSingular')).replace('{n}', a.nbHeros);
     return `<button class="auteur-puce${actif ? ' active' : ''}" type="button" data-auteur="${esc(a.nom)}" aria-pressed="${actif}">`
       + `<span class="auteur-nom">${esc(a.nom)}</span><span class="auteur-nb">${esc(nb)}</span></button>`;
   }).join('');
-  return `<section class="auteurs-section">`
-    + `<h2 class="section-title" style="text-align:center;margin-bottom:16px;">${esc(t('seeBuildsBy'))}</h2>`
+  return `<section class="carte auteurs-section">`
+    + `<h2 class="carte-titre">${esc(t('seeBuildsBy'))}</h2>`
     + `<div class="auteurs-liste">${puces}</div>`
     + `</section>`;
 }
@@ -1306,7 +1501,7 @@ function videoTitreStable(video, id) {
 // l'application YouTube : cet appel-là n'arrête pas la propagation.
 function initVideoTracking() {
   document.addEventListener('click', e => {
-    const a = e.target.closest && e.target.closest('.guide-stage-link');
+    const a = e.target.closest && e.target.closest('a[data-video-track]');
     if (!a) return;
     const chemin = a.dataset.videoTrack || a.dataset.ytId || 'inconnue';
     track('video/' + chemin, a.dataset.videoTitle || chemin);
@@ -1328,6 +1523,8 @@ function initTalentTable() {
     b.setAttribute('aria-expanded', String(ouvert));
     b.textContent = t(ouvert ? 'hideAllTalents' : 'showAllTalents');
     if (ouvert) queueLayoutSync();
+    // Replié, le bouton remonte avec le plateau : on le garde à l'écran.
+    else b.scrollIntoView({ block: 'center' });
   });
 }
 
@@ -1363,46 +1560,281 @@ function currentRotationWindow(today = new Date()) {
   return { start, end, heroIds: entry[2] };
 }
 
-function renderHeroRotationSection() {
-  return `<div class="video-group">
-    <h2 class="section-title" style="text-align:center;margin-bottom:16px;">${t('heroRotationTitle')}</h2>
-    <section class="rotation-section" id="heroRotationBody"></section>
-  </div>`;
+/* =========================================================================
+   ÉCRAN DE SÉLECTION — le haut de l'accueil, disposé comme dans le jeu
+
+   Les portraits forment deux ailes de six colonnes autour du héros montré au
+   centre. Cliquer un portrait montre le héros, le bouton du bas ouvre sa fiche.
+   Le survol ouvre la fiche courte du héros (presentations.js), comme dans le jeu ; un
+   modèle 3D pèse environ 1 Mo, on ne le charge qu'au clic. Les filtres et la recherche
+   de l'en-tête font remonter les héros retenus en haut ; les autres, éteints, suivent.
+
+   Images tirées du jeu : assets/heroes/ronds/<id>.webp, et les modèles 3D de
+   modele3d.js. Un héros qui n'en a pas encore montre son portrait habituel.
+   ========================================================================= */
+const ORDRE_UNIVERS = ['warcraft', 'starcraft', 'diablo', 'overwatch', 'nexus'];
+const NOMS_UNIVERS = { warcraft: 'Warcraft', starcraft: 'StarCraft', diablo: 'Diablo', overwatch: 'Overwatch', nexus: 'Nexus' };
+const universDe = h => typeof UNIVERS === 'undefined' ? null : ORDRE_UNIVERS.find(u => UNIVERS[u].includes(h.id));
+const rotationDuJour = () => STREAMER_CONFIG.showHeroRotation === false ? null : currentRotationWindow();
+const dernierBuild = h => (h.builds || []).map(b => ({ b, r: rangDate((b.updatedAt || {}).fr) })).sort((x, y) => y.r - x.r)[0];
+
+let herosMontre = null;
+
+// « Désactiver la 3D » : ni modèle ni décor, le portrait du héros à la place. Le choix est gardé d'une visite à l'autre.
+let sans3D = false;
+try { sans3D = localStorage.getItem('eowea_sans3D') === '1'; } catch (e) { /* navigation privée */ }
+
+// La date de sortie d'un héros (SORTIES, presentations.js), brute puis écrite comme les autres dates du site.
+const sortieDe = h => (typeof SORTIES !== 'undefined' && SORTIES[h.id]) || '';
+function dateDeSortie(h) {
+  const d = sortieDe(h);
+  if (!d) return '';
+  const texte = new Date(d + 'T12:00:00Z').toLocaleDateString(state.lang === 'en' ? 'en-US' : 'fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  return texte.replace(/ \p{L}/u, x => x.toUpperCase());
 }
 
-function renderHeroRotationBody(rotation) {
-  const container = document.getElementById('heroRotationBody');
-  if (!container) return;
-  if (!rotation || !rotation.heroIds || !rotation.heroIds.length) {
-    container.innerHTML = `<div class="empty-state">${t('heroRotationError')}</div>`;
+// Tous les héros dans l'ordre du tri, filtrés ou non.
+function herosTries() {
+  const liste = visibleHeroes().slice().sort((a, b) => loc(a.name).localeCompare(loc(b.name), state.lang, { sensitivity: 'base' }));
+  if (state.tri === 'sortie') return liste.sort((a, b) => (sortieDe(b) || '9').localeCompare(sortieDe(a) || '9'));
+  if (state.tri !== 'recent') return liste;
+  const rang = new Map(liste.map(h => [h.id, dernierBuild(h)?.r || 0]));
+  return liste.sort((a, b) => rang.get(b.id) - rang.get(a.id));
+}
+
+// Ceux que les filtres et la recherche laissent allumés, dans l'ordre affiché.
+function herosAllumes() {
+  const ok = new Set(filteredHeroes().map(h => h.id)), gratuits = state.gratuits ? rotationDuJour()?.heroIds || [] : null;
+  return herosTries().filter(h => ok.has(h.id) && (!state.univers.size || state.univers.has(universDe(h))) && (!gratuits || gratuits.includes(h.id)));
+}
+
+// L'ordre de la grille : les héros allumés d'abord, puis les autres, chaque groupe dans l'ordre du tri.
+function ordreSelection(allumes = herosAllumes()) {
+  const ids = new Set(allumes.map(h => h.id));
+  return allumes.concat(herosTries().filter(h => !ids.has(h.id)));
+}
+
+// La place d'une case, en largeurs de portrait depuis le centre : six à gauche, six à
+// droite, chaque rangée décalée d'un demi-portrait pour dessiner les deux ailes.
+function placeCase(i) {
+  const r = Math.floor(i / 12), c = i % 12, pli = Math.abs(4 - r);
+  return `--x:${c < 6 ? -10.9 + pli / 2 + c : 2.9 + (4 - pli) / 2 + c - 6};--y:${r}`;
+}
+
+function renderSelection() {
+  const rotation = rotationDuJour(), gratuits = rotation?.heroIds || [], heros = ordreSelection();
+  const total = Math.max(96, Math.ceil((heros.length + 1) / 12) * 12);
+  const jour = new Intl.DateTimeFormat(state.lang === 'en' ? 'en-US' : 'fr-FR', { day: 'numeric', month: 'short' });
+  const puce = (attribut, nom, contenu, classe = '') => `<button class="sel-puce${classe}" type="button" ${attribut} title="${esc(nom)}" aria-label="${esc(nom)}">${contenu}</button>`;
+  const cases = heros.map((h, i) => {
+    const nom = loc(h.name), nb = indicesBuildsVisibles(h).length, gratuit = gratuits.includes(h.id);
+    const nouveau = nouveauteDe(h);
+    const aide = [nom, locRole(h.role), nb > 1 ? `${nb} builds` : '', gratuit ? t('heroRotationTitle') : '', nouveau].filter(Boolean).join(', ');
+    return `<button class="sel-heros" type="button" style="${placeCase(i + 1)}" data-sel="${esc(h.id)}" aria-describedby="selPanneau" aria-label="${esc(aide)}">`
+      + `<img src="assets/heroes/ronds/${esc(h.id)}.webp" alt="" onerror="this.onerror=null;this.src='${esc(h.portrait)}'" />`
+      + (gratuit ? `<i class="sel-gratuit"></i>` : '') + (nouveau ? `<i class="sel-nouveau"></i>` : '')
+      + (nb ? `<b>${nb}</b>` : '') + `</button>`;
+  }).join('');
+  const vides = Array.from({ length: total - heros.length - 1 }, (_, k) => `<span class="sel-vide" style="${placeCase(heros.length + 1 + k)}"></span>`).join('');
+  return `<section class="selection" id="selection" style="--rangs:${total / 12}" aria-label="${esc(t('heroesTitle'))}"><div class="sel-scene">`
+    + `<div class="sel-outils sel-outils-g"><div><span class="sel-legende">${t('filterRole')}</span><div class="sel-puces">${ICONES_ROLES.map(r => puce(`data-sel-role="${r}"`, locRole(r), iconeRole(r))).join('')}</div></div>`
+      + `<div><span class="sel-legende">${t('filterUniverse')}</span><div class="sel-puces">${ORDRE_UNIVERS.map((u, i) => puce(`data-sel-univers="${u}"`, NOMS_UNIVERS[u], `<span class="icone-univers" style="--i:${i}"></span>`)).join('')}</div></div></div>`
+    + `<div class="sel-outils sel-outils-d"><div><span class="sel-legende">${t('sortBy')}</span><div class="sel-puces">${puce('data-sel-tri="nom"', t('sortNameHint'), t('sortName'), ' sel-mot')}${puce('data-sel-tri="recent"', t('sortRecentHint'), t('sortRecent'), ' sel-mot')}${puce('data-sel-tri="sortie"', t('sortReleaseHint'), t('sortRelease'), ' sel-mot')}</div></div>`
+      + (rotation ? `<div><span class="sel-legende">${t('heroRotationTitle')}</span><div class="sel-puces"><button class="sel-puce sel-mot" type="button" data-sel-gratuits><i class="sel-gratuit"></i>${esc(jour.formatRange(rotation.start, rotation.end))}</button></div></div>` : '')
+      + `<div class="sel-bilan"><span id="selCompte" aria-live="polite"></span><button type="button" id="selTout">${t('showAllHeroes')}</button></div></div>`
+    + `<div class="sel-socle" aria-hidden="true"></div><div class="sel-art" aria-hidden="true"><img class="sel-modele" id="selModele" alt="" /></div>`
+    + `<div class="sel-titre"><h2 id="selNom"></h2><p id="selRole"></p><p id="selInfo"></p></div>`
+    + `<div class="sel-cases"><button class="sel-heros sel-hasard" type="button" style="${placeCase(0)}" id="selHasard" title="${esc(t('randomHero'))}" aria-label="${esc(t('randomHero'))}">?</button>${cases}${vides}</div>`
+    + `<button class="sel-pret" type="button" id="selPret"></button><div class="sel-panneau" id="selPanneau" role="tooltip" hidden></div><div class="sel-coin">${renderBouton3D()}${renderAlerteGpu()}</div><button class="sel-puce sel-mot sel-suite" type="button" id="selSuite">${t('seeBelow')}</button></div></section>`;
+}
+
+// Sans WebGL, il n'y a pas de 3D à couper : pas de bouton.
+function renderBouton3D() {
+  if (typeof Scene3D === 'undefined' || (!sans3D && moteur3D() === 'rien')) return '';
+  const quoi = sans3D ? 'enable3d' : 'disable3d';
+  return `<button class="sel-puce sel-mot" type="button" id="sel3D" title="${esc(t(quoi + 'Hint'))}">${t(quoi)}</button>`;
+}
+
+// Prévient que la 3D est allégée (ou absente) faute d'accélération matérielle ; voir moteur3D (modele3d.js).
+// Fermé, le message ne revient que si l'accélération a été rétablie puis coupée de nouveau.
+function renderAlerteGpu() {
+  if (sans3D) return '';
+  const m = typeof moteur3D === 'undefined' ? 'carte' : moteur3D();
+  try {
+    if (m === 'carte') localStorage.removeItem('eowea_alerteGpu');
+    else if (localStorage.getItem('eowea_alerteGpu') === '1') return '';
+  } catch (e) { /* navigation privée */ }
+  if (m === 'carte') return '';
+  return `<div class="sel-alerte" id="selAlerte" role="status"><p><strong>${t('gpuOffTitle')}</strong> ${t(m === 'rien' ? 'gpuOffNone' : 'gpuOffLight')} ${t('gpuOffHelp')}</p>`
+    + `<button type="button" id="selAlerteFermer" aria-label="${esc(t('closeMessage'))}" title="${esc(t('closeMessage'))}">&times;</button></div>`;
+}
+
+// Montre un héros au centre. L'image n'est posée qu'une fois chargée : l'ancienne reste
+// en place jusque-là, sans éclair vide entre les deux.
+function montrerHeros(h) {
+  if (!h || !$('selection')) return;
+  herosMontre = h.id;
+  if (!sans3D && typeof Fond3D !== 'undefined') Fond3D.poser($('selection'));
+  document.querySelectorAll('.sel-heros').forEach(b => b.classList.toggle('est-montre', b.dataset.sel === h.id));
+  const nb = indicesBuildsVisibles(h).length, date = dernierBuild(h)?.b.updatedAt;
+  $('selNom').textContent = loc(h.name);
+  $('selRole').textContent = locRole(h.role);
+  $('selInfo').textContent = date && loc(date) ? `${t('updatedOn')} ${loc(date)}` : '';
+  $('selPret').textContent = !nb ? t('buildSoon') : nb > 1 ? t('seeBuilds', { n: nb }) : t('seeBuild');
+  // L'art du héros (assets/heroes/arts/<id>.webp) ne sert que sans modèle, ou si la 3D ne se charge pas ; sans art, son portrait.
+  const scene = document.querySelector('.sel-scene'), image = $('selModele');
+  const art = () => {
+    const src = `assets/heroes/arts/${h.id}.webp`, essai = new Image();
+    const poser = (s, cadre) => {
+      if (herosMontre !== h.id || !image.isConnected) return;
+      image.parentNode.className = `sel-art${cadre ? ' est-portrait' : ARTS_SCENE.has(h.id) ? ' est-scene' : ''}`;
+      image.src = s;
+    };
+    essai.onload = () => poser(src, false);
+    essai.onerror = () => poser(h.portrait, true);
+    essai.src = src;
+  };
+  if (sans3D) return art();
+  if (typeof Scene3D === 'undefined' || !(h.id in MODELES_3D)) { if (typeof Scene3D !== 'undefined') Scene3D.montrer(h.id, scene); scene.classList.remove('est-charge'); return art(); }
+  // Le socle bat le temps du chargement ; le héros d'avant s'efface.
+  const attente = setTimeout(() => { if (herosMontre === h.id) scene.classList.add('est-charge'); }, 150);
+  Scene3D.montrer(h.id, scene).then(ok => {
+    clearTimeout(attente);
+    if (herosMontre !== h.id) return;
+    scene.classList.remove('est-charge');
+    if (ok) image.removeAttribute('src'); else art();
+  });
+}
+
+// Range les portraits dans l'ordre donné, d'un coup, sans animation.
+// Ils changent aussi d'ordre dans la page, pour que la touche Tab suive ce qu'on voit.
+function rangerPortraits(heros) {
+  const cases = [...document.querySelectorAll('.sel-heros[data-sel]')], parId = new Map(cases.map(b => [b.dataset.sel, b]));
+  const ordre = heros.map(h => parId.get(h.id)).filter(Boolean);
+  if (ordre.every((b, i) => b === cases[i])) return;
+  ordre.forEach((b, i) => { b.style.cssText = placeCase(i + 1); });
+  $('selHasard').after(...ordre);
+}
+
+// Remet les portraits et les boutons en accord avec les filtres, sans redessiner la grille.
+function majSelection() {
+  if (!$('selection')) return;
+  const allumes = herosAllumes(), ids = new Set(allumes.map(h => h.id));
+  rangerPortraits(ordreSelection(allumes));
+  const filtre = !!(state.search.trim() || state.roles.size || state.univers.size || state.gratuits || state.auteur);
+  document.querySelectorAll('.sel-heros[data-sel]').forEach(b => b.classList.toggle('est-eteint', !ids.has(b.dataset.sel)));
+  const presse = (sel, actif) => document.querySelectorAll(sel).forEach(b => b.setAttribute('aria-pressed', String(actif(b.dataset))));
+  presse('[data-sel-role]', d => state.roles.has(d.selRole));
+  presse('[data-sel-univers]', d => state.univers.has(d.selUnivers));
+  presse('[data-sel-tri]', d => d.selTri === state.tri);
+  presse('[data-sel-gratuits]', () => state.gratuits);
+  $('selCompte').textContent = allumes.length ? t(allumes.length > 1 ? 'resultsCount' : 'resultsCountSingular', { n: allumes.length }) : t('emptyHeroList');
+  $('selTout').hidden = !filtre;
+  // Le centre ne change qu'au clic. Au repos, il montre le héros dont un build a été
+  // mis à jour en dernier. `selNom` vide : l'écran vient d'être redessiné.
+  const montre = visibleHeroes().find(h => h.id === herosMontre)
+    || visibleHeroes().slice().sort((a, b) => (dernierBuild(b)?.r || 0) - (dernierBuild(a)?.r || 0))[0];
+  if (montre && (montre.id !== herosMontre || !$('selNom').textContent)) montrerHeros(montre);
+}
+
+// La fiche courte d'un héros : à côté de son portrait et vers le centre à l'accueil, comme dans
+// le jeu ; au-dessus du portrait sur une fiche (carteContres), pour laisser voir ses voisins.
+const A_PANNEAU = '.sel-heros[data-sel], .contre-heros a';
+function montrerPanneau(bouton) {
+  const p = $('selPanneau'), h = bouton && HEROES.find(x => x.id === (bouton.dataset.sel || bouton.dataset.heroId));
+  if (!p) return;
+  p.hidden = !h;
+  if (!h) return;
+  const [difficulte, fr, en] = (typeof PRESENTATIONS !== 'undefined' && PRESENTATIONS[h.id]) || [];
+  const nouveau = nouveauteDe(h);
+  const nb = indicesBuildsVisibles(h).length, maj = dernierBuild(h)?.b.updatedAt, univers = ORDRE_UNIVERS.indexOf(universDe(h));
+  const sous = [locRole(h.role), difficulte ? `${t('difficulty')}${state.lang === 'en' ? ':' : '\u00a0:'} ${t('difficulty' + difficulte)}` : ''].filter(Boolean).join(' | ');
+  p.innerHTML = `<header>${univers < 0 ? '' : `<span class="icone-univers" style="--i:${univers}"></span>`}<div><strong>${esc(loc(h.name))}</strong><span>${esc(sous)}</span></div></header>`
+    + (fr ? `<p>${esc(state.lang === 'en' ? en : fr)}</p>` : '')
+    + (rotationDuJour()?.heroIds.includes(h.id) ? `<p class="sel-libre"><i class="sel-gratuit"></i>${t('heroRotationTitle')}</p>` : '')
+    + (nouveau ? `<p class="sel-neuf"><i class="sel-nouveau"></i>${esc(nouveau)}</p>` : '')
+    + `<p class="sel-suivi">${nb ? `${nb} build${nb > 1 ? 's' : ''}` : t('buildSoon')}${nb && maj && loc(maj) ? `<br>${t('updatedOn')} ${esc(loc(maj))}` : ''}${dateDeSortie(h) ? `<br><span>${t('releasedOn')} ${dateDeSortie(h)}</span>` : ''}</p>`;
+  // Il reste dans l'écran de sélection, et dans la partie visible de la page.
+  const s = p.parentNode.getBoundingClientRect(), b = bouton.getBoundingClientRect(), ecart = 10;
+  if (bouton.dataset.heroId) {
+    // La fiche est agrandie sur les grands écrans (--z, site.css) : on mesure à l'écran, on pose dans son échelle.
+    const z = s.width / p.parentNode.offsetWidth, l = p.offsetWidth * z, h = p.offsetHeight * z;
+    let x = b.left + b.width / 2 - l / 2, y = b.top - ecart - h;
+    const plafond = Math.max(0, document.querySelector('.entete').getBoundingClientRect().bottom);
+    if (y < plafond) y = b.bottom + ecart;
+    // Fenêtre trop basse pour les deux : à côté du portrait.
+    if (y + h + 4 > innerHeight) {
+      y = Math.max(plafond, innerHeight - ecart - h);
+      x = b.left + b.width / 2 < innerWidth / 2 ? b.right + ecart : b.left - ecart - l;
+    }
+    p.style.left = `${(Math.max(s.left + ecart, Math.min(x, s.right - ecart - l)) - s.left) / z - p.parentNode.clientLeft}px`;
+    p.style.top = `${(y - s.top) / z - p.parentNode.clientTop}px`;
     return;
   }
-  const fmt = new Intl.DateTimeFormat(state.lang === 'en' ? 'en-US' : 'fr-FR', { day: 'numeric', month: 'long' });
-  const dateRangeHtml = `<div class="rotation-date-range">${esc(fmt.format(rotation.start))} – ${esc(fmt.format(rotation.end))}</div>`;
-
-  // Portraits et noms viennent du site lui-même : un héros de la rotation qui n'y
-  // figure pas encore est simplement ignoré plutôt que d'afficher une case vide.
-  const cardsHtml = rotation.heroIds.map(id => {
-    const h = HEROES.find(x => x.id === id);
-    if (!h) return '';
-    const name = loc(h.name);
-    const inner = `
-      <div class="rotation-hero-portrait" data-fallback="${esc(initials(name))}"><img src="${esc(h.portrait)}" alt="${esc(name)}" loading="lazy" onerror="this.parentNode.classList.add('fallback');this.remove();" /></div>
-      <div class="rotation-hero-name">${esc(name)}</div>`;
-    // Seul un héros qui a sa fiche sur le site est cliquable : les autres sont
-    // dans la rotation du jeu sans avoir encore de page ici.
-    return h.enabled
-      ? `<button class="rotation-hero" type="button" data-hero-id="${esc(h.id)}" title="${esc(name)}">${inner}</button>`
-      : `<div class="rotation-hero">${inner}</div>`;
-  }).filter(Boolean).join('');
-
-  container.innerHTML = `${dateRangeHtml}<div class="rotation-hero-grid">${cardsHtml}</div>`;
+  const gauche = b.left + b.width / 2 < s.left + s.width / 2;
+  const haut = Math.min(b.top + b.height / 2, Math.min(innerHeight, s.bottom) - p.offsetHeight - ecart);
+  p.style.left = `${(gauche ? b.right + ecart : b.left - ecart - p.offsetWidth) - s.left}px`;
+  p.style.top = `${Math.max(haut, Math.max(0, s.top) + ecart) - s.top}px`;
 }
+els.detailView.addEventListener('pointerover', e => { if (e.pointerType !== 'touch' && $('selPanneau')) montrerPanneau(e.target.closest(A_PANNEAU)); });
+els.detailView.addEventListener('pointerleave', () => montrerPanneau(null));
+els.detailView.addEventListener('focusin', e => { if ($('selPanneau')) montrerPanneau(e.target.matches(':focus-visible') ? e.target.closest(A_PANNEAU) : null); });
+els.detailView.addEventListener('focusout', () => montrerPanneau(null));
 
-function loadHeroRotation() {
-  if (!document.getElementById('heroRotationBody')) return;
-  renderHeroRotationBody(currentRotationWindow());
-}
+// Ajoute un filtre à ceux déjà choisis, ou le retire.
+function basculer(filtres, valeur) { if (!filtres.delete(valeur)) filtres.add(valeur); }
+function viderFiltresSelection() { state.univers.clear(); state.gratuits = false; }
+
+els.detailView.addEventListener('click', e => {
+  if (!e.target.closest('#selection')) return;
+  const b = e.target.closest('button');
+  if (!b) return;
+  const d = b.dataset;
+  if (d.sel) {
+    const h = HEROES.find(x => x.id === d.sel);
+    // Choisi, même s'il était déjà au centre : sa pastille a joué son rôle.
+    const nouveau = nouveauteDe(h);
+    if (nouveau) {
+      markEverythingAsSeen(h);
+      b.querySelector('.sel-nouveau')?.remove();
+      b.setAttribute('aria-label', b.getAttribute('aria-label').replace(`, ${nouveau}`, ''));
+    }
+    if (d.sel !== herosMontre) montrerHeros(h);
+    return;
+  }
+  if (b.id === 'selPret') return goToHero(herosMontre);
+  if (b.id === 'selSuite') return document.querySelector('.accueil').scrollIntoView({ behavior: 'smooth' });
+  if (b.id === 'selAlerteFermer') {
+    try { localStorage.setItem('eowea_alerteGpu', '1'); } catch (e) { /* navigation privée */ }
+    return $('selAlerte').remove();
+  }
+  if (b.id === 'sel3D') {
+    sans3D = !sans3D;
+    try { sans3D ? localStorage.setItem('eowea_sans3D', '1') : localStorage.removeItem('eowea_sans3D'); } catch (e) { /* navigation privée */ }
+    // Redessiné : les canevas quittent la page, la 3D s'arrête d'elle-même.
+    $('selection').outerHTML = renderSelection();
+    majSelection();
+    return $('sel3D')?.focus({ preventScroll: true });
+  }
+  if (b.id === 'selHasard') {
+    const choix = herosAllumes();
+    if (choix.length) montrerHeros(choix[Math.floor(Math.random() * choix.length)]);
+    return;
+  }
+  if (d.selRole) basculer(state.roles, d.selRole);
+  else if (d.selUnivers) basculer(state.univers, d.selUnivers);
+  else if ('selGratuits' in d) state.gratuits = !state.gratuits;
+  else if (d.selTri) {
+    state.tri = d.selTri;
+    $('selection').outerHTML = renderSelection();
+    document.querySelector(`[data-sel-tri="${state.tri}"]`)?.focus({ preventScroll: true });
+  } else if (b.id === 'selTout') {
+    viderFiltresSelection();
+    resetHeroNavigationFilters();
+    if (state.auteur) return choisirAuteur(null);
+  }
+  majSelection();
+});
 
 // Carte "Bugs connus" : une liste de talents choisis à la main dans l'admin, chacun
 // accompagné d'une note écrite pour l'occasion. L'icône garde son infobulle habituelle
@@ -1435,7 +1867,7 @@ function renderKnownIssues(hero) {
     // Un talent se repère par son palier, un sort par sa touche.
     const repere = cible.level != null ? `${t('level')} ${esc(String(niveauAffiche(hero, cible.level)))}` : esc(uiSpellKey(cible.key) || '');
     const repereHtml = repere ? `<span class="issue-level">${repere}</span>` : '';
-    return `<div class="issue-slide"><div class="issue-row">${trigger}<div class="issue-text"><div class="issue-name">${esc(loc(cible.name))}${repereHtml}</div><p class="issue-note">${esc(note)}</p></div></div></div>`;
+    return `<div class="issue-slide"><div class="issue-row">${trigger}<div class="issue-text"><div class="issue-name">${esc(loc(cible.name))}${repereHtml}</div><p class="issue-note">${lierSorts(hero, note)}</p></div></div></div>`;
   }).filter(Boolean);
 
   if (!slides.length) return '';
@@ -1451,7 +1883,7 @@ function renderKnownIssues(hero) {
       <button class="issues-arrow next" type="button" aria-label="${esc(t('nextIssue'))}">&#10095;</button>
     </div>` : '';
   const marques = slides.map((s, i) => s.replace('class="issue-slide"', `class="issue-slide${i===0?' is-active':''}" data-index="${i}"`)).join('');
-  return `<section class="card issues-card"><div class="card-head">${t('knownIssues')}${compteur}${dateHtml}</div><div class="card-body"><div class="issues-carousel">${marques}${nav}</div></div></section>`;
+  return `<section class="carte issues-card"><h3 class="carte-titre">${t('knownIssues')}${compteur}${dateHtml}</h3><div class="issues-carousel">${marques}${nav}</div></section>`;
 }
 
 // Pilote dédié : le carrousel des vidéos embarque lecture automatique et préchargement
@@ -1481,39 +1913,58 @@ function bindIssuesCarousel(root = document) {
   });
 }
 
+/* La carte « Face aux autres héros » (contres.js) : les portraits mènent à la fiche du héros. */
+function carteContres(h) {
+  const c = CONTRES[h.id];
+  if (!c) return '';
+  const cote = (cle, titre, pourquoi) => {
+    const heros = c[cle].map(id => HEROES.find(x => x.id === id && x.enabled !== false)).filter(Boolean);
+    return `<div class="contre ${cle}"><h4>${titre}</h4>`
+      + (heros.length ? `<div class="contre-heros">${heros.map(x => `<a href="${racineLangue()}${esc(x.id)}/" data-hero-id="${esc(x.id)}" aria-describedby="selPanneau"><span class="portrait"><img src="assets/heroes/ronds/${esc(x.id)}.webp" alt="" loading="lazy" /></span>${esc(loc(x.name))}</a>`).join('')}</div>` : '')
+      + `<p>${esc(loc(pourquoi))}</p></div>`;
+  };
+  return `<article class="carte carte-contres"><h3 class="carte-titre">${t('matchups')}<span class="en-cours">${t('matchupsWip')}</span></h3><div class="contres">`
+    + cote('fort', t('strongAgainst'), c.pourquoiFort) + cote('faible', t('weakAgainst'), c.pourquoiFaible) + `</div><div class="sel-panneau" id="selPanneau" role="tooltip" hidden></div></article>`;
+}
+// Les flèches du jeu, sur les bords : héros précédent et suivant, par ordre alphabétique.
+function flechesHeros(h) {
+  const liste = herosTries(), i = liste.findIndex(x => x.id === h.id);
+  if (i < 0 || liste.length < 2) return '';
+  const fleche = (x, cote, mot) => `<a class="fleche-heros ${cote}" href="${racineLangue()}${esc(x.id)}/" data-hero-id="${esc(x.id)}"><span><span class="hors-ecran">${t(mot)} : </span>${esc(loc(x.name))}</span></a>`;
+  return fleche(liste.at(i - 1), 'gauche', 'prevHero') + fleche(liste[(i + 1) % liste.length], 'droite', 'nextHero');
+}
 function renderDetail() {
   hideFloatingTooltip(true);
   const h=currentHero();
   
-  // Si aucun héros n'est sélectionné, on affiche les carrousels "Dernière vidéo" / "Analyse Patchs".
+  // Aucun héros choisi : l'écran de sélection, puis les vidéos. La liste des résultats et
+  // le bouton Retour n'y servent pas, site.css les retire avec cette classe.
+  layout.classList.toggle('est-accueil', !h);
   if(!h){
     els.detailView.innerHTML = renderHomeVideoSections();
     bindFloatingTriggers();
     bindComboCarousel();
-    if (STREAMER_CONFIG.showHeroRotation !== false) loadHeroRotation();
+    majSelection();
     return;
   }
   
   clampBuildIndex(h);
-  const forms = h.forms || [];
-  let activeFormId = null;
-  if (forms.length) {
-    activeFormId = forms.some(f => f.id === state.formId) ? state.formId : forms[0].id;
-    state.formId = activeFormId;
-  } else {
-    state.formId = null;
-  }
-  const visibleSpells = forms.length ? (h.spells||[]).filter(s => !s.form || (Array.isArray(s.form) ? s.form.includes(activeFormId) : s.form === activeFormId)) : (h.spells||[]);
-  const formSwitcherHtml = forms.length ? `<div class="form-switcher">${forms.map(f => `<button type="button" class="form-switch-btn${f.id===activeFormId?' active':''}" data-form-id="${esc(f.id)}">${esc(loc(f.label))}</button>`).join('')}</div>` : '';
-  // La carte des bugs occupe la 3e colonne de l'en-tête ; sans bug, l'en-tête reprend
-  // sa grille à deux colonnes.
-  const issuesHtml = renderKnownIssues(h);
-  els.detailView.innerHTML=`<section class="hero-header${issuesHtml?' with-issues':''}"><div class="detail-portrait" data-fallback="${esc(initials(loc(h.name)))}"><img src="${h.portrait}" alt="${esc(loc(h.name))}" loading="lazy" onerror="this.parentNode.classList.add('fallback');this.remove();" /></div><div><h2 class="detail-title">${esc(loc(h.name))}</h2><div class="role-badge">${esc(locRole(h.role))}</div><p class="detail-headline">${esc(loc(h.headline))}</p></div>${issuesHtml}</section><section class="meta-grid"><article class="card"><div class="card-head">${t('gameplay')}</div><div class="card-body"><p>${esc(loc(h.gameplay))}</p>${formSwitcherHtml}${renderSpells(visibleSpells)}</div></article><article class="card"><div class="card-head">${t('tips')}</div><div class="card-body"><ul class="bullet-list">${(h.tips||[]).map(tip=>`<li>${esc(loc(tip))}</li>`).join('')}</ul></div></article></section><div id="buildSection"></div>`;
+  const ban = banniereDe(h), difficulte = (typeof PRESENTATIONS !== 'undefined' && PRESENTATIONS[h.id] || [])[0];
+  els.detailView.innerHTML = `<div class="fiche-heros" style="--teinte:${ban.teinte}">`
+    + `<div class="bloc"><section class="banniere">${artDeFiche(h)}`
+      + `<div class="banniere-texte">${teteDeFiche(h, esc(loc(h.name)), esc(locRole(h.role)), difficulte && `${t('difficulty')}${state.lang === 'en' ? ':' : '\u00a0:'} ${t('difficulty' + difficulte)}`)}<p class="detail-headline">${lierSorts(h, loc(h.headline))}</p></div></section>`
+      + `<div class="carte" id="buildSection"></div>`
+      + `<div class="deux"><article class="carte" id="carteSorts"></article>`
+      + `<div class="pile">${renderKnownIssues(h)}<article class="carte"><h3 class="carte-titre">${t('tips')}</h3><ul class="bullet-list">${(h.tips||[]).map(tip=>`<li>${lierSorts(h, loc(tip))}</li>`).join('')}</ul></article></div></div>`
+      + carteContres(h)
+      + `<div id="buildVideos"></div></div>${flechesHeros(h)}</div>`;
+  renderCarteSorts(h);
   renderBuildSection(h);
   bindFloatingTriggers();
   bindIssuesCarousel(els.detailView);
 }
-    function renderAll() { updateStaticLang(); ensureSelection(); renderHeader(); renderFilters(); renderHeroList(); renderDetail(); updateHash(); }
+    // Ouvrir une fiche, par n'importe quel chemin (portrait, lien, recherche), retire la pastille du héros.
+    function renderAll() { document.documentElement.lang = state.lang; updateStaticLang(); ensureSelection(); const ouvert = currentHero(); if (ouvert) markEverythingAsSeen(ouvert); renderHeader(); renderFilters(); renderHeroList(); renderDetail(); updateHash(); montrerHerosActif(); document.title = ouvert ? t('pageTitle', { n: loc(ouvert.name) }) : t('homeTitle'); }
     // Encodage minimal : on n'échappe que ce qui casserait vraiment le fragment d'URL
     // (espace, %, & et #). Le "/" du format compact heroId/code reste tel quel :
     // encodeURIComponent triplerait inutilement la taille des caractères courants
@@ -1527,11 +1978,24 @@ function renderDetail() {
     // « Builds de Malganyr » s'ouvre donc filtré. Pas sur un build de visiteur, qui
     // doit rester un lien autonome.
     const morceauAuteur = () => state.auteur ? '@' + looseHashEncode(state.auteur) + '/' : '';
+    // Ouvrir une fiche ou revenir à l'accueil ajoute une étape à l'historique : le bouton
+    // Précédent du navigateur ramène donc à la page d'avant. Changer de build, de talents
+    // ou d'auteur réécrit seulement l'adresse de la page en cours.
+    let pageEcrite, adresseEcrite, etapeDeRecherche = false;
+    function ecrireAdresse(url) {
+      const page = state.heroId || '', recherche = !!state.search.trim();
+      const change = pageEcrite !== undefined && page !== pageEcrite;
+      // Sur une fiche, chaque lettre tapée peut changer de héros : une seule étape pour toute la recherche.
+      if (change && !(recherche && etapeDeRecherche)) history.pushState(null, '', url);
+      else history.replaceState(null, '', url);
+      etapeDeRecherche = recherche && (change || etapeDeRecherche);
+      pageEcrite = page; adresseEcrite = location.href;
+    }
     function updateHash() {
       const h = currentHero();
       clampBuildIndex(h);
-      if (!h) { history.replaceState(null,'',location.pathname + (state.auteur ? '#' + morceauAuteur() : '')); renderFooter(); return; }
-      const heroPart = looseHashEncode(state.heroId);
+      if (!h) { ecrireAdresse(racineLangue() + (state.auteur ? '#' + morceauAuteur() : '')); renderFooter(); return; }
+      const page = racineLangue() + looseHashEncode(state.heroId) + '/';
       // En mode « Partager mon build », c'est le code du visiteur qui part dans l'adresse :
       // la barre d'adresse reste donc partageable telle quelle, à tout moment. Tant
       // qu'il manque un palier, on ne met que le héros — un code incomplet ne vaut rien.
@@ -1540,19 +2004,17 @@ function renderDetail() {
         // Les optionnels ne s'ajoutent qu'une fois le build complet : seuls, ils
         // ne désignent rien de partageable.
         const suffixe = codePerso ? optionsVersTexte(h, state.custom.opts) : '';
-        history.replaceState(null, '', codePerso
-          ? `#${heroPart}/${looseHashEncode(codePerso)}${suffixe ? '/' + suffixe : ''}/`
-          : `#${heroPart}/`);
+        ecrireAdresse(codePerso
+          ? `${page}#${looseHashEncode(codePerso)}${suffixe ? '/' + suffixe : ''}/`
+          : page);
         renderFooter();
         return;
       }
       const b = h.builds[state.buildIndex];
       // Le fragment se termine toujours par un « / », comme l’adresse du site.
-      if (b?.buildCode) {
-        history.replaceState(null,'',`#${heroPart}/${looseHashEncode(b.buildCode)}/${morceauAuteur()}`);
-      } else {
-        history.replaceState(null,'',`#${heroPart}/${morceauAuteur()}`);
-      }
+      // Le build affiché d'office n'y figure pas : l'adresse d'un héros reste courte.
+      const fragment = (b?.buildCode && state.buildIndex !== firstBuildIndex(h) ? looseHashEncode(b.buildCode) + '/' : '') + morceauAuteur();
+      ecrireAdresse(page + (fragment ? '#' + fragment : ''));
       // Le lien du pied de page emporte le fragment : il faut le réécrire chaque fois
       // que celui-ci change. Un simple changement d'onglet de build ne repasse pas par
       // renderAll(), mais il passe forcément ici — c'est le seul endroit qui écrit le
@@ -1565,7 +2027,11 @@ function renderDetail() {
       // l’onglet retomberait sur le premier. Les liens partagés avant, sans ce
       // « / », continuent de marcher : on n’en retire un que s’il y en a un.
       const raw = (location.hash || '').replace(/^#/, '').replace(/\/+$/, '');
-      if (!raw) return;
+      // Le héros vient de l'adresse de la page (« /builds/jaina/ »), ou du fragment pour les
+      // liens partagés avant que chaque héros ait la sienne (« /builds/#jaina/… »).
+      const deLaPage = pageDemandee().replace(/^en\//, '').split('/')[0];
+      const existe = id => HEROES.some(h => h.id === id && h.enabled !== false);
+      if (!raw && !existe(deLaPage)) return;
       // Trois morceaux au plus : héros / code / optionnels. Le code [T…] ne contient
       // jamais de « / », la découpe est donc sûre. Les liens plus anciens n'ont que
       // les deux premiers morceaux, ou le seul héros : ils restent valables.
@@ -1573,9 +2039,10 @@ function renderDetail() {
       // Le morceau « @Pseudo » est retiré avant tout : il peut suivre le héros, le code,
       // ou rester seul (« #@Pseudo/ », la liste d'un auteur sans héros ouvert). Un pseudo
       // absent du site est ignoré.
-      const tous = raw.split('/');
+      const tous = raw.split('/').filter(Boolean);
       const brutAuteur = tous.find(m => m.startsWith('@'));
       const morceaux = tous.filter(m => !m.startsWith('@'));
+      if (existe(deLaPage) && !existe(decode(morceaux[0] || ''))) morceaux.unshift(deLaPage);
       if (brutAuteur) {
         const connu = listeAuteurs().find(a => memeAuteur(a.nom, decode(brutAuteur.slice(1))));
         state.auteur = connu ? connu.nom : null;
@@ -1584,7 +2051,7 @@ function renderDetail() {
       const heroId = decode(morceaux[0] || '');
       const code = morceaux[1] ? decode(morceaux[1]) : '';
       const optTexte = morceaux[2] || '';
-      if (heroId && HEROES.some(h => h.id === heroId && h.enabled !== false)) {
+      if (existe(heroId)) {
         const hero = HEROES.find(h => h.id === heroId);
         // Un auteur qui n'a rien fait sur ce héros ne le filtre pas : le héros s'affiche normalement.
         if (state.auteur && !heroAUnBuildDe(hero, state.auteur)) state.auteur = null;
@@ -1619,8 +2086,16 @@ function renderDetail() {
     }
 
     function hideFloatingTooltip(imm=false) { clearTimeout(hideTooltipTimer); const r=()=>{els.tooltipPortal.innerHTML='';els.tooltipPortal.setAttribute('aria-hidden','true');activeFloatingTrigger=null;}; imm?r():(hideTooltipTimer=setTimeout(r,40)); }
-    function positionTooltip(tr,tt) { if(!tr||!tt) return; const r=tr.getBoundingClientRect(),m=12,vw=innerWidth,vh=innerHeight; let l=r.left+r.width/2-tt.offsetWidth/2; l=Math.max(m,Math.min(l,vw-tt.offsetWidth-m)); let tPos=r.top-tt.offsetHeight-10,pl='top'; if(tPos<m){tPos=r.bottom+10;pl='bottom';} tPos=Math.max(m,Math.min(tPos,vh-tt.offsetHeight-m)); const a=Math.max(16,Math.min(r.left+r.width/2-l,tt.offsetWidth-16)); tt.style.left=l+'px'; tt.style.top=tPos+'px'; tt.dataset.placement=pl; tt.style.setProperty('--arrow-left',a+'px'); }
+    function positionTooltip(tr,tt) { if(!tr||!tt) return; const r=tr.getClientRects()[0]||tr.getBoundingClientRect(),m=12,vw=innerWidth,vh=innerHeight; let l=r.left+r.width/2-tt.offsetWidth/2; l=Math.max(m,Math.min(l,vw-tt.offsetWidth-m)); let tPos=r.top-tt.offsetHeight-10,pl='top'; if(tPos<m){tPos=r.bottom+10;pl='bottom';} tPos=Math.max(m,Math.min(tPos,vh-tt.offsetHeight-m)); const a=Math.max(16,Math.min(r.left+r.width/2-l,tt.offsetWidth-16)); tt.style.left=l+'px'; tt.style.top=tPos+'px'; tt.dataset.placement=pl; tt.style.setProperty('--arrow-left',a+'px'); }
     function queueTooltipPosition() { if (!activeFloatingTrigger || tooltipRaf) return; tooltipRaf = requestAnimationFrame(() => { tooltipRaf = 0; const t = $('activeFloatingTooltip'); if (activeFloatingTrigger && t) positionTooltip(activeFloatingTrigger, t); }); }
+// La démonstration d'un sort ou d'un talent : image animée, vidéo locale ou YouTube.
+function mediaDemo(ref) {
+    const did = isLocalMediaRef(ref) ? String(ref) : parseYouTubeId(ref || '');
+    if (!did) return '';
+    if (/\.(gif|webp)$/i.test(did)) return `<div class="floating-demo"><img src="${esc(did)}" alt="" /></div>`;
+    if (/\.(mp4|webm)$/i.test(did)) return `<div class="floating-demo"><video src="${esc(did)}" autoplay loop muted playsinline></video></div>`;
+    return `<div class="floating-demo"><iframe src="${ytMini(did)}" title="Demo" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
+}
 function showFloatingTooltip(tr) { 
     if(!tr) return; 
     clearTimeout(hideTooltipTimer); 
@@ -1636,23 +2111,9 @@ function showFloatingTooltip(tr) {
     const desc = tr.dataset.floatingDescription||'';
     const did = tr.dataset.floatingDemo||''; 
     
-    let mediaHtml = '';
-    const lowerDid = did.toLowerCase();
-    const isImg = lowerDid.endsWith('.gif') || lowerDid.endsWith('.webp');
-    const isVid = lowerDid.endsWith('.mp4');
-    
-    if (isImg) {
-        // 1. Affichage pour .gif ou .webp (Balise <img>)
-        mediaHtml = `<div class="floating-demo" style="margin-top:8px; background:transparent; border-radius:6px; overflow:hidden;"><img src="${did}" alt="Demo" style="display:block; width:100%; height:100%; aspect-ratio:16/9; object-fit:cover; margin:0;" /></div>`;
-    } else if (isVid) {
-        // 2. Affichage pour .mp4 (Balise <video>)
-        mediaHtml = `<div class="floating-demo" style="margin-top:8px; background:transparent; border-radius:6px; overflow:hidden;"><video src="${did}" autoplay loop muted playsinline style="display:block; width:100%; height:100%; aspect-ratio:16/9; object-fit:cover; margin:0;"></video></div>`;
-    } else if (did) {
-        // 3. Affichage pour YouTube (Balise <iframe>)
-        mediaHtml = `<div class="floating-demo"><iframe src="${ytMini(did)}" title="Demo" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
-    }
+    const mediaHtml = mediaDemo(did);
 
-    els.tooltipPortal.innerHTML=`<div class="floating-tooltip" id="activeFloatingTooltip"><div class="floating-tooltip-title">${title}</div><div class="floating-tooltip-body">${desc}</div>${mediaHtml}</div>`; 
+    els.tooltipPortal.innerHTML=`<div class="floating-tooltip" id="activeFloatingTooltip"><div class="floating-tooltip-title">${title}${tr.dataset.floatingKey ? `<kbd>${esc(tr.dataset.floatingKey)}</kbd>` : ''}</div><div class="floating-tooltip-body">${desc}</div>${mediaHtml}</div>`; 
     els.tooltipPortal.setAttribute('aria-hidden','false'); 
     queueTooltipPosition(); 
 }
@@ -1905,7 +2366,7 @@ function resetHeroNavigationFilters() {
   }
 
   state.search = '';
-  state.role = 'all';
+  state.roles.clear();
 
   if (els.searchInput) {
     els.searchInput.value = '';
@@ -1922,27 +2383,11 @@ window.goToBuild = (heroId, buildIndex) => {
 
   renderAll();
 
-  requestAnimationFrame(() => {
-    const detailEl = document.getElementById('detailViewWrap');
-    if (!detailEl) return;
-
-    const offset = window.innerWidth <= 640 ? 160 : 190;
-    const y = detailEl.getBoundingClientRect().top + window.scrollY - offset;
-    window.scrollTo({ top: y, behavior: 'smooth' });
-  });
+  hautDePage();
 };
 
-// Fonction pour scroller en douceur au niveau de la liste des héros
-   function scrollToHeroes() {
-     const layoutEl = document.querySelector('.layout');
-     if (layoutEl) {
-         // On augmente la marge de sécurité (190px sur PC, 160px sur mobile)
-         const offset = window.innerWidth <= 640 ? 160 : 190;
-         const y = layoutEl.getBoundingClientRect().top + window.scrollY - offset;
-         
-         window.scrollTo({ top: y, behavior: 'smooth' });
-     }
- }
+// La liste défile à part : ouvrir une fiche ou changer de filtre ramène en haut de page.
+function hautDePage() { window.scrollTo(0, 0); }
 
 // Un timer pour éviter que la recherche ne saccade à chaque lettre frappée
     let searchTimeout;
@@ -1951,18 +2396,11 @@ window.goToBuild = (heroId, buildIndex) => {
   const btn = e.target.closest('[data-role]');
   if (!btn) return;
 
-  state.role = btn.dataset.role;
+  if (btn.dataset.role === 'all') state.roles.clear(); else basculer(state.roles, btn.dataset.role);
 
-  const matches = filteredHeroes();
-
-  if (!matches.some(h => h.id === state.heroId)) {
-    state.heroId = matches[0]?.id || null;
-    state.buildIndex = firstBuildIndex(matches[0]);
-    state.formId = null;
-  }
-
-  renderAll();
-  scrollToHeroes();
+  renderFilters();
+  renderHeroList();
+  els.heroList.scrollTop = 0;
 });
 
 // Active le filtre « Voir les builds de » — ou le retire, avec null. Une fiche déjà
@@ -1978,7 +2416,7 @@ function choisirAuteur(nom) {
   }
   if (nom) track('auteur/' + normalize(nom).replace(/ /g, '-'), 'Builds de ' + nom);
   renderAll();
-  if (nom) scrollToHeroes();
+  if (nom) { hautDePage(); listeProvisoire(true); }
 }
 
 // Ouvre la fiche d'un héros et amène la vue dessus. Utilisé par la liste des héros
@@ -1987,16 +2425,15 @@ function goToHero(heroId) {
     const heroObj = HEROES.find(h => h.id === heroId);
     if (!heroObj) return;
 
-    markEverythingAsSeen(heroObj); // On valide tout d'un coup au clic
-
     // Un filtre de rôle ou une recherche en cours écarterait aussitôt la sélection :
     // on les lève pour que le clic aboutisse toujours.
-    if (state.role !== 'all' && heroObj.role !== state.role) state.role = 'all';
+    if (state.roles.size && !state.roles.has(heroObj.role)) state.roles.clear();
     if (state.search) { state.search = ''; if (els.searchInput) els.searchInput.value = ''; }
     // Même chose pour le filtre auteur : un héros qu'il n'a pas fait (depuis la rotation
     // gratuite, par exemple) s'ouvre normalement plutôt que de rester invisible.
     if (state.auteur && !heroAUnBuildDe(heroObj, state.auteur)) state.auteur = null;
 
+    listeProvisoire(false);
     track('heros/' + heroId, heroObj.name.fr);
     state.heroId = heroId;
     state.buildIndex = firstBuildIndex(heroObj);
@@ -2004,26 +2441,13 @@ function goToHero(heroId) {
     state.custom = null;   // changer de héros sort du constructeur
     renderAll();
 
-  setTimeout(() => {
-    const detailEl = document.getElementById('detailViewWrap');
-    if (!detailEl) return;
-
-    const offset = window.innerWidth <= 640 ? 160 : 190;
-    const y = detailEl.getBoundingClientRect().top + window.scrollY - offset;
-    window.scrollTo({ top: y, behavior: 'smooth' });
-  }, 0);
+  hautDePage();
 }
 
-els.heroList.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-hero-id]');
-    if (!btn) return;
-    goToHero(btn.dataset.heroId);
-});
-
-// Les portraits de la rotation vivent dans la vue de détail : même délégation, même effet.
-els.detailView.addEventListener('click', (e) => {
-    const btn = e.target.closest('.rotation-hero[data-hero-id]');
-    if (!btn) return;
+for (const zone of [els.heroList, els.detailView]) zone.addEventListener('click', (e) => {
+    const btn = e.target.closest(zone === els.heroList ? '[data-hero-id]' : '.contre-heros a, .fleche-heros');
+    if (!btn || e.ctrlKey || e.metaKey || e.shiftKey) return;   // un vrai lien : il s'ouvre aussi dans un nouvel onglet
+    e.preventDefault();
     goToHero(btn.dataset.heroId);
 });
 
@@ -2038,6 +2462,9 @@ els.detailView.addEventListener('click', (e) => {
       clearTimeout(searchTimeout);
       searchTimeout = setTimeout(() => {
         state.search = e.target.value;
+
+        // Sur l'accueil, la recherche allume les portraits trouvés ; Entrée ouvre le premier.
+        if (!currentHero()) { majSelection(); return; }
         
         // --- NOUVEAUTÉ : Auto-sélection dès qu'on tape ---
         const matches = filteredHeroes();
@@ -2055,18 +2482,7 @@ els.detailView.addEventListener('click', (e) => {
         
         renderAll();
         
-        // On scrolle doucement vers la fiche du héros affiché
-        if (state.heroId) {
-          const detailEl = document.getElementById('detailViewWrap');
-          if (detailEl) {
-            const offset = window.innerWidth <= 640 ? 160 : 190;
-            const y = detailEl.getBoundingClientRect().top + window.scrollY - offset;
-            window.scrollTo({ top: y, behavior: 'smooth' });
-          }
-        } else {
-          // S'il n'y a pas de résultat, on scrolle juste vers la liste vide
-          scrollToHeroes();
-        }
+        hautDePage();
       }, 250); // Attend un quart de seconde pour fluidifier la frappe
     });
 
@@ -2154,7 +2570,22 @@ els.detailView.addEventListener('click', (e) => {
   const formBtn = e.target.closest('[data-form-id]');
   if (formBtn) {
     state.formId = formBtn.dataset.formId;
-    renderDetail();
+    renderCarteSorts(currentHero());
+    return;
+  }
+  const recent = e.target.closest('[data-recent-hero]');
+  if (recent) {
+    goToHero(recent.dataset.recentHero);
+    state.buildIndex = Number(recent.dataset.recentBuild);
+    renderBuildSection(currentHero());
+    updateHash();
+    return;
+  }
+  // Sur téléphone, on passe par l'application YouTube, comme les carrousels.
+  const video = e.target.closest('#videosAccueil a[data-yt-id]');
+  if (video && window.matchMedia('(hover: none), (pointer: coarse)').matches) {
+    e.preventDefault();
+    openYoutubeForceApp(video.dataset.ytId);
     return;
   }
 els.detailView.addEventListener('mousedown', (e) => {
@@ -2184,14 +2615,40 @@ els.langSwitcher.addEventListener('click', (e) => {
   localStorage.setItem('eowea_lang', state.lang);
   renderAll();
 });
+// Retour à l'écran de sélection : le héros quitté y est au centre, les filtres sont gardés.
+$('retourBtn').addEventListener('click', () => {
+  clearTimeout(searchTimeout);
+  herosMontre = state.heroId;
+  state.heroId = null; state.formId = null; state.custom = null;
+  state.search = ''; els.searchInput.value = '';
+  listeProvisoire(false);
+  renderAll();
+  hautDePage();
+});
 els.homeBtn.addEventListener('click', (e) => {
   e.preventDefault();
   state.heroId = null;
   state.formId = null;
+  state.custom = null;
+  viderFiltresSelection();
   resetHeroNavigationFilters();
   renderAll();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  els.heroList.scrollTop = 0;
+  hautDePage();
 });
+    els.searchInput.addEventListener('keydown', e => {
+      if (e.key !== 'Enter' || currentHero() || !els.searchInput.value.trim()) return;
+      clearTimeout(searchTimeout);
+      state.search = els.searchInput.value;
+      const premier = herosAllumes()[0];
+      if (premier) { els.searchInput.blur(); goToHero(premier.id); } else majSelection();
+    });
+    // « / » place le curseur dans la recherche, sauf si on écrit déjà quelque part.
+    document.addEventListener('keydown', e => {
+      if (e.key !== '/' || e.ctrlKey || e.metaKey || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '')) return;
+      e.preventDefault();
+      els.searchInput.focus();
+    });
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&els.videoOverlay.classList.contains('active')) closeLightbox();});
 
     // Journal des changements : ouverture par la bulle, fermeture au fond, à la croix ou par Échap.
@@ -2216,19 +2673,22 @@ initVideoTracking();
 initTalentTable();
 restoreFromHash(); renderAll();
 
-    // --- NOUVEAU : Auto-scroll au chargement si on arrive via un lien de partage ---
-if (location.hash.includes('hero=')) {
-    setTimeout(() => {
-        const detailEl = document.getElementById('detailViewWrap');
-        if (detailEl) {
-            const offset = window.innerWidth <= 640 ? 160 : 190;
-            const y = detailEl.getBoundingClientRect().top + window.scrollY - offset;
-            
-            // Effectue le scroll vers le héros
-            window.scrollTo({ top: y, behavior: 'smooth' }); 
-        }
-    }, 150); 
-};
+// L'adresse a changé sans nous : boutons Précédent et Suivant, ou lien vers un héros ouvert
+// dans le même onglet. La page ne se recharge pas, on affiche ce que dit l'adresse. Les deux
+// événements peuvent arriver pour un même changement : le second n'a plus rien à faire.
+function suivreAdresse(e) {
+  if (location.href === adresseEcrite) return;
+  clearTimeout(searchTimeout);
+  state.search = ''; els.searchInput.value = '';
+  state.heroId = null; state.buildIndex = 0; state.formId = null; state.custom = null; state.auteur = null;
+  restoreFromHash();
+  pageEcrite = state.heroId || '';   // déjà dans l'historique : à réécrire, pas à ajouter
+  renderAll();
+  hautDePage();
+}
+window.addEventListener('popstate', suivreAdresse);
+window.addEventListener('hashchange', suivreAdresse);
+
 document.addEventListener('click', function(e) {
     const socials = document.getElementById('socials');
     // Si on clique en dehors des réseaux, on les referme ou on les bascule
